@@ -1,7 +1,7 @@
 # Design – Opskrifter (enkel udgave)
 
 Bygger på "Mike’s opskrifter" (repo `muhre93/Mine-Opskrifter`), men er enklere.
-Tema: **Rosa** (Himmel let i lyserødt). Lyst, luftigt og mildt, med en hindbærrosa accent og bløde pastelfliser. Appen følger telefonens lyse eller mørke tilstand.
+Tema: **Salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en salviegrøn accent og bløde pastelfliser. (Har tidligere været blå og rosa – grøn er valgt.) Appen følger telefonens lyse eller mørke tilstand.
 
 ## Navn
 - Første gang man logger ind, spørger appen om ens fornavn. Det gemmes i `users/{uid}/settings/main.name`.
@@ -25,18 +25,18 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 ## Farver
 | Rolle | Lys | Mørk |
 |---|---|---|
-| Baggrund | #FFF9FB | #1A1116 |
-| Kort | #FFFFFF | #24171E |
-| Tekst | #3A2430 | #F7EAF0 |
-| Dæmpet tekst | #86687A | #C2A3B1 |
-| Linjer | #F8E6EE | #3A2530 |
-| Accent (knapper, aktiv, trin-numre, AI-ikon) | #C9457A (hover #B23A6A) | #F39AB9 |
-| Accent blød (valgt række, favorit-flise) | #FDE7F0 | #4A2335 |
-| Chips / felter | #FDF1F6 | #2E1D26 |
+| Baggrund | #F7FBF8 | #0F1712 |
+| Kort | #FFFFFF | #17221B |
+| Tekst | #1F2E26 | #E8F2EC |
+| Dæmpet tekst | #61756A | #A3B8AC |
+| Linjer | #E1EEE6 | #26352C |
+| Accent (knapper, aktiv, trin-numre, AI-ikon) | #357F5D (hover #2B6A4D) | #8FD3AE |
+| Accent blød (valgt række, favorit-flise) | #DDF0E5 | #1E3A2B |
+| Chips / felter | #EEF6F1 | #1C2A22 |
 | Smørgul (plus-mærke, "hold skærm tændt") | #FFD76A | #E9C25A |
 | Fejl | #B42318 | #FF8F8F |
 
-App-ikon: den hvide skål med gul kant på lyserød baggrund (ca. #D66B8E). Manifest: theme_color #C9457A, background_color #FFF9FB.
+App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #357F5D, background_color #F7FBF8.
 
 Pastel pr. kategori (baggrund / tekst). Kategori nr. *i* får `pal-((i+1) % 8)`:
 `p0` rosa #FBDDE8/#6E1F3D · `p1` smørgul #FFF1C9/#5A4506 · `p2` mint #E3F3EA/#1E4B33 · `p3` rosa #FDE7EC/#6B2236 ·
@@ -56,9 +56,9 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Under titlen: én stille linje med kategori · tid · portioner. Derefter billede, ingredienser (kan krydses af), fremgangsmåde, noter og originalfotos. Tags og kilde står som en lille grå sektion nederst.
 
 ## Regler
-- Lyst og luftigt: baggrunden er næsten hvid med et strejf af rosa. Accenten må ikke blive lysere end #C9457A, ellers bliver hvid tekst på knapperne svær at læse.
-- Accentrosa kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
-- Lyst og luftigt: ingen brune eller creme-toner i appen. Madbillederne leverer de varme farver.
+- Lyst og luftigt: baggrunden er næsten hvid med et strejf af grøn. Accenten må ikke blive lysere end #357F5D, ellers bliver hvid tekst på knapperne svær at læse.
+- Accentgrøn kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
+- Lyst og luftigt: baggrunden er næsten hvid med et strejf af grøn. Accenten må ikke blive lysere end #357F5D, ellers bliver hvid tekst på knapperne svær at læse.
 - Lister bruger mikrokort (billede · titel · tid og kategori · ♥), ikke tabeller.
 - Brødtekst mindst 4.5:1 i kontrast, og touch-flader mindst 44 px.
 - Skal virke på telefon (~375 px), tablet og computer.
