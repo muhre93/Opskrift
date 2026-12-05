@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opskrifter</title>
 <meta name="description" content="Dine egne opskrifter – altid med i lommen">
-<meta name="theme-color" content="#FDF4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFF9FB" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1A1116" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -25,10 +25,10 @@
 <style>
 :root{
   /* Rosa – se DESIGN.md */
-  --bg:#FDF4F7; --card:#FFFFFF; --ink:#2E1A24; --muted:#7A5B69; --line:#F2DCE5;
-  --accent:#C2416D; --accent-hover:#A8345B; --accent-soft:#FBDDE8; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
-  --chip:#FBEAF0; --danger:#B42318; --ph1:#FBE8EF; --ph2:#F8D6E2; --hdr:64px;
-  --shadow:0 1px 2px rgba(46,26,36,.05),0 6px 18px rgba(194,65,109,.08);
+  --bg:#FFF9FB; --card:#FFFFFF; --ink:#3A2430; --muted:#86687A; --line:#F8E6EE;
+  --accent:#C9457A; --accent-hover:#B23A6A; --accent-soft:#FDE7F0; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
+  --chip:#FDF1F6; --danger:#B42318; --ph1:#FDEFF4; --ph2:#FBE2EC; --hdr:64px;
+  --shadow:0 1px 2px rgba(46,26,36,.05),0 6px 18px rgba(201,69,122,.06);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   /* pastel pr. kategori (baggrund / tekst) */
@@ -139,7 +139,7 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 /* lille rund knap med kokkehue – tilføj opskrift */
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;
   border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
-  box-shadow:0 8px 22px rgba(194,65,109,.35);cursor:pointer;z-index:20;transition:transform .15s}
+  box-shadow:0 8px 22px rgba(201,69,122,.28);cursor:pointer;z-index:20;transition:transform .15s}
 #fab:hover{background:var(--accent-hover)}
 #fab:active{transform:scale(.94)}
 #fab svg{width:27px;height:27px}

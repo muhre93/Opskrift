@@ -25,18 +25,18 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 ## Farver
 | Rolle | Lys | Mørk |
 |---|---|---|
-| Baggrund | #FDF4F7 | #1A1116 |
+| Baggrund | #FFF9FB | #1A1116 |
 | Kort | #FFFFFF | #24171E |
-| Tekst | #2E1A24 | #F7EAF0 |
-| Dæmpet tekst | #7A5B69 | #C2A3B1 |
-| Linjer | #F2DCE5 | #3A2530 |
-| Accent (knapper, aktiv, trin-numre, AI-ikon) | #C2416D (hover #A8345B) | #F39AB9 |
-| Accent blød (valgt række, favorit-flise) | #FBDDE8 | #4A2335 |
-| Chips / felter | #FBEAF0 | #2E1D26 |
+| Tekst | #3A2430 | #F7EAF0 |
+| Dæmpet tekst | #86687A | #C2A3B1 |
+| Linjer | #F8E6EE | #3A2530 |
+| Accent (knapper, aktiv, trin-numre, AI-ikon) | #C9457A (hover #B23A6A) | #F39AB9 |
+| Accent blød (valgt række, favorit-flise) | #FDE7F0 | #4A2335 |
+| Chips / felter | #FDF1F6 | #2E1D26 |
 | Smørgul (plus-mærke, "hold skærm tændt") | #FFD76A | #E9C25A |
 | Fejl | #B42318 | #FF8F8F |
 
-App-ikon: den hvide skål med gul kant på lyserød baggrund (ca. #D66B8E). Manifest: theme_color #C2416D, background_color #FDF4F7.
+App-ikon: den hvide skål med gul kant på lyserød baggrund (ca. #D66B8E). Manifest: theme_color #C9457A, background_color #FFF9FB.
 
 Pastel pr. kategori (baggrund / tekst). Kategori nr. *i* får `pal-((i+1) % 8)`:
 `p0` rosa #FBDDE8/#6E1F3D · `p1` smørgul #FFF1C9/#5A4506 · `p2` mint #E3F3EA/#1E4B33 · `p3` rosa #FDE7EC/#6B2236 ·
@@ -56,6 +56,7 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Under titlen: én stille linje med kategori · tid · portioner. Derefter billede, ingredienser (kan krydses af), fremgangsmåde, noter og originalfotos. Tags og kilde står som en lille grå sektion nederst.
 
 ## Regler
+- Lyst og luftigt: baggrunden er næsten hvid med et strejf af rosa. Accenten må ikke blive lysere end #C9457A, ellers bliver hvid tekst på knapperne svær at læse.
 - Accentrosa kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
 - Lyst og luftigt: ingen brune eller creme-toner i appen. Madbillederne leverer de varme farver.
 - Lister bruger mikrokort (billede · titel · tid og kategori · ♥), ikke tabeller.
@@ -63,6 +64,7 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Skal virke på telefon (~375 px), tablet og computer.
 
 ## Data
+- Kategorier og navn ligger i `users/{uid}/settings/main`, så hver person har sine egne.
 Samme Firebase-projekt som Mike’s opskrifter (`mine-opskrifter`). Hver bruger har sine egne data under `users/{uid}/…`, så opskrifterne blandes ikke.
 
 ## Login og hjemmeskærm
