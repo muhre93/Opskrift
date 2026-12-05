@@ -56,6 +56,7 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Under titlen: én stille linje med kategori · tid · portioner. Derefter billede, ingredienser (kan krydses af), fremgangsmåde, noter og originalfotos. Tags og kilde står som en lille grå sektion nederst.
 
 ## Regler
+- Opskrifter uden billede (i "Senest åbnet" og listerne) får deres første kategoris pastelfarve, aldrig grøn baggrundsfarve.
 - Fliser, kort og rækker skal stå tydeligt mod den grønne baggrund: kraftige pasteller, tynd kant og let skygge. Ingen blege pasteller, der flyder ud i baggrunden.
 - Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
 - Accentgrøn kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.

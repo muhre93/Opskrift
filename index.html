@@ -147,7 +147,7 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 .recent{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;scroll-padding-inline:16px}
 .recent::-webkit-scrollbar{display:none}
 .rc{flex:none;width:128px;text-decoration:none;color:inherit}
-.rci{height:96px;border-radius:16px;overflow:hidden;background:var(--ph1);box-shadow:var(--shadow);display:grid;place-items:center;font-size:30px}
+.rci{height:96px;border-radius:16px;overflow:hidden;background:var(--ph1);border:1px solid rgba(31,46,38,.07);box-shadow:var(--shadow);display:grid;place-items:center;font-size:30px}
 .rci img{width:100%;height:100%;object-fit:cover}
 .rcn{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:10px}
@@ -175,8 +175,10 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
   text-decoration:none;color:inherit;transition:background .12s,border-color .12s}
 .row:hover{border-color:var(--accent-soft)}
 .row.sel{background:var(--accent-soft);border-color:var(--accent-soft)}
-.rth{width:64px;height:64px;border-radius:12px;flex:none;overflow:hidden;background:var(--ph1);display:grid;place-items:center;font-size:26px}
+.rth{width:64px;height:64px;border-radius:12px;flex:none;overflow:hidden;background:var(--ph1);border:1px solid rgba(31,46,38,.06);display:grid;place-items:center;font-size:26px}
 .rth img{width:100%;height:100%;object-fit:cover}
+/* billedløse opskrifter i kategoriens farve */
+.rci.pal-0,.rth.pal-0{background:var(--p0)}.rci.pal-1,.rth.pal-1{background:var(--p1)}.rci.pal-2,.rth.pal-2{background:var(--p2)}.rci.pal-3,.rth.pal-3{background:var(--p3)}.rci.pal-4,.rth.pal-4{background:var(--p4)}.rci.pal-5,.rth.pal-5{background:var(--p5)}.rci.pal-6,.rth.pal-6{background:var(--p6)}.rci.pal-7,.rth.pal-7{background:var(--p7)}
 .rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .rtx b{font-weight:600;font-size:16px;line-height:1.25}
 .rtx small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -934,6 +936,8 @@ const catKey = n => encodeURIComponent(n);
 const catLabel = () => activeCat === FAV ? 'Favoritter' : activeCat || 'Alle opskrifter';
 const catPal = name => { const i = categories.findIndex(c => c.name === name); return 'pal-' + ((i < 0 ? 0 : i + 1) % 8); };
 const scrollPos = {};
+// Opskrifter uden billede får deres (første) kategoris pastelfarve, så de ikke forsvinder i baggrunden
+const phPal = r => (r.categories || []).length ? catPal(r.categories[0]) : 'pal-0';
 let browseQ = '';
 
 // Søgning på tværs af titel, ingredienser, tags, trin og noter
@@ -965,7 +969,7 @@ const termsOf = q => norm(String(q || '').trim()).split(/\s+/).filter(Boolean);
 function rowHtml(r, hint, sel){
   const meta = [r.time && '⏱ ' + esc(r.time), (r.categories || []).map(esc).join(', ')].filter(Boolean).join(' · ');
   return `<a class="row ${sel ? 'sel' : ''}" href="#/r/${r.id}">
-    <div class="rth">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div>
+    <div class="rth ${r.thumb ? '' : phPal(r)}">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div>
     <div class="rtx"><b>${esc(r.title)}</b>${meta ? `<small>${meta}</small>` : ''}${hint ? `<small class="hint">🔎 ${esc(hint)}</small>` : ''}</div>
     ${r.fav ? '<span class="rfav" aria-label="Favorit">♥</span>' : ''}
   </a>`;
@@ -1000,7 +1004,7 @@ function renderHome(){
   const count = name => recipes.filter(r => (r.categories || []).includes(name)).length;
   app.innerHTML = `
     ${recent.length ? `<section class="hsec"><h3>Senest åbnet</h3><div class="recent">${recent.map(r =>
-      `<a class="rc" href="#/r/${r.id}"><div class="rci">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div><span class="rcn">${esc(r.title)}</span></a>`).join('')}</div></section>` : ''}
+      `<a class="rc" href="#/r/${r.id}"><div class="rci ${r.thumb ? '' : phPal(r)}">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div><span class="rcn">${esc(r.title)}</span></a>`).join('')}</div></section>` : ''}
     <section class="hsec"><h3>Din kogebog</h3><div class="bento">
       <a class="tile fav" href="#/c/_favoritter">
         <div class="fthumbs">${favs.filter(r => r.thumb).slice(0, 3).map(r => `<img src="${r.thumb}" alt="">`).join('')}</div>
