@@ -1,0 +1,1731 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Opskrifter</title>
+<meta name="description" content="Dine egne opskrifter – altid med i lommen">
+<meta name="theme-color" content="#F4F8FD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141C" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Opskrifter">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Himmel – se DESIGN.md */
+  --bg:#F4F8FD; --card:#FFFFFF; --ink:#172433; --muted:#5D6E85; --line:#DCE6F3;
+  --accent:#2F6BC6; --accent-hover:#2559A8; --accent-soft:#D6E5F8; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
+  --chip:#E9F0F9; --danger:#C2364F; --ph1:#E6EEF8; --ph2:#D6E5F8; --hdr:64px;
+  --shadow:0 1px 2px rgba(23,36,51,.05),0 6px 18px rgba(23,36,51,.06);
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  /* pastel pr. kategori (baggrund / tekst) */
+  --p0:#D6E5F8; --p0t:#1D3A63; --p1:#FFF1C9; --p1t:#5A4506; --p2:#E3F3EA; --p2t:#1E4B33; --p3:#FDE7EC; --p3t:#6B2236;
+  --p4:#ECE8F8; --p4t:#3A2C6B; --p5:#FFE9D6; --p5t:#5E3210; --p6:#DFF1F1; --p6t:#1C4A4A; --p7:#E9F0DC; --p7t:#33421A;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0E141C; --card:#16202B; --ink:#E8EEF6; --muted:#93A3B8; --line:#243243;
+    --accent:#7FA8EE; --accent-hover:#9DBDF3; --accent-soft:#1F3352; --gold:#E9C25A; --gold-ink:#2E2304; --accent-ink:#0E141C;
+    --chip:#1B2735; --danger:#FF8FA3; --ph1:#1B2735; --ph2:#22344B;
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+    --p0:#1C2B40; --p0t:#BFD6F5; --p1:#3A3215; --p1t:#F5E2A3; --p2:#183326; --p2t:#BFE6CF; --p3:#3B1E27; --p3t:#F5C4D0;
+    --p4:#29243F; --p4t:#D6CCF5; --p5:#3D2A1A; --p5t:#F7CFAE; --p6:#173535; --p6t:#BCE6E6; --p7:#283219; --p7t:#D3E3B5;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{--maxw:760px;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);
+  padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+body.v-home,body.v-browse,body.v-detail{--maxw:1100px}
+@media (min-width:1024px){body.v-browse,body.v-detail{--maxw:1440px}}
+button{font:inherit;color:inherit}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:0}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.bar{display:flex;align-items:center;gap:6px;max-width:var(--maxw);margin:0 auto;min-height:40px}
+.bar h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.v-home .bar h1{font-size:34px;line-height:1.05}
+.sub{max-width:var(--maxw);margin:2px auto 0;color:var(--muted);font-size:15px}
+.icon{background:none;border:0;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.icon:active{background:var(--chip)}
+.icon svg{width:24px;height:24px}
+.searchwrap{max-width:var(--maxw);margin:12px auto 0;position:relative}
+.searchwrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+#search{width:100%;font:inherit;font-size:16px;padding:13px 14px 13px 44px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);outline:none;box-shadow:var(--shadow)}
+#search:focus{border-color:var(--accent)}
+main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+
+/* banner */
+.banner{display:flex;align-items:center;gap:12px;background:var(--accent-soft);color:var(--ink);
+  border-radius:18px;padding:12px 12px 12px 14px;margin:22px 0 14px}
+.banner .bi{font-size:26px}
+.banner .bt{flex:1;line-height:1.3;font-size:14px}
+.banner .bt b{display:block;font-size:15px}
+.banner .btn{background:var(--accent);color:var(--accent-ink);border:0;padding:8px 14px}
+.banner .bx{background:none;border:0;color:var(--muted);font-size:16px;padding:4px 6px;cursor:pointer}
+
+/* kategorier */
+.cats{display:flex;gap:8px;overflow-x:auto;margin:4px -16px 12px;padding:2px 16px 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine), (min-width:760px){
+  .cats{flex-wrap:wrap;overflow:visible;margin:4px 0 12px;padding:2px 0 6px}
+}
+.cat{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer;
+  font-weight:600;font-size:14px;white-space:nowrap}
+.cat:hover{border-color:var(--accent)}
+.cat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat.ghost{color:var(--muted)}
+.listhead{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin:0 2px 10px}
+.lhr{display:flex;gap:14px;align-items:center}
+.cat.fav.on{background:#e2475a;border-color:#e2475a;color:#fff}
+.favbadge{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.9);border-radius:999px;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.scanbox{background:linear-gradient(135deg,var(--accent-soft),var(--chip));border-radius:20px;padding:14px;margin:12px 0 6px;animation:fadein .18s ease-out}
+.ftop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:4px 0 6px}
+.ftop label{margin:0!important}
+.aibtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--accent);display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:var(--shadow)}
+.aibtn svg{width:22px;height:22px}
+.aibtn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.morebtn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:none;border:0;padding:8px 0;color:var(--accent);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.morebtn .q{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:13px;font-weight:700}
+.morebox{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px;animation:fadein .18s ease-out}
+.scant{margin-bottom:10px;line-height:1.35}
+.scant b{display:block;font-size:16px;margin-bottom:2px}
+.scant small{color:var(--muted);font-size:13.5px}
+.scanbox .imgrow .btn{min-width:110px}
+.form textarea.big{min-height:220px}
+.namebox{max-width:380px;margin:8vh auto 0;text-align:center}
+.namebox h2{font-size:40px;margin:10px 0 6px}
+.namebox input{text-align:center;font-size:18px;margin-top:18px}
+.namebox .btn{width:100%;margin-top:12px}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer;padding:4px 0;white-space:nowrap}
+
+/* opskriftskort */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+@media (min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}}
+.rcard{display:block;background:var(--card);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;
+  box-shadow:var(--shadow);border:1px solid var(--line);transition:transform .15s}
+.rcard:active{transform:scale(.98)}
+.rimg{aspect-ratio:4/3;background:linear-gradient(135deg,var(--ph1),var(--ph2));display:grid;place-items:center;font-size:44px;position:relative;overflow:hidden}
+.rimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.badge{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px}
+.rbody{padding:10px 12px 12px}
+.rt{font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.15}
+.rm{color:var(--muted);font-size:13px;margin-top:4px}
+.hint{font-size:12.5px;margin-top:4px;color:var(--accent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+.empty .big{font-size:56px;line-height:1}
+.empty h3{color:var(--ink);font-size:22px;margin:12px 0 4px}
+
+/* lille rund knap med kokkehue – tilføj opskrift */
+#fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;
+  border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(47,107,198,.35);cursor:pointer;z-index:20;transition:transform .15s}
+#fab:hover{background:var(--accent-hover)}
+#fab:active{transform:scale(.94)}
+#fab svg{width:27px;height:27px}
+#fab .fplus{position:absolute;top:-3px;right:-3px;width:23px;height:23px;border-radius:50%;background:var(--gold);color:var(--gold-ink);
+  border:2px solid var(--bg);font:700 15px/1 var(--sans);display:grid;place-items:center}
+
+/* pastel-farver pr. kategori */
+.pal-0{background:var(--p0);color:var(--p0t)} .pal-1{background:var(--p1);color:var(--p1t)} .pal-2{background:var(--p2);color:var(--p2t)} .pal-3{background:var(--p3);color:var(--p3t)}
+.pal-4{background:var(--p4);color:var(--p4t)} .pal-5{background:var(--p5);color:var(--p5t)} .pal-6{background:var(--p6);color:var(--p6t)} .pal-7{background:var(--p7);color:var(--p7t)}
+
+/* forside */
+.hsec{margin-top:18px}
+.hsec>h3{font-size:24px;margin:0 0 10px}
+.recent{display:flex;gap:12px;overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none;scroll-padding-inline:16px}
+.recent::-webkit-scrollbar{display:none}
+.rc{flex:none;width:128px;text-decoration:none;color:inherit}
+.rci{height:96px;border-radius:16px;overflow:hidden;background:var(--ph1);display:grid;place-items:center;font-size:30px}
+.rci img{width:100%;height:100%;object-fit:cover}
+.rcn{display:block;font-size:14px;font-weight:600;line-height:1.25;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:92px;gap:10px}
+@media (min-width:600px){.bento{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:104px}}
+.tile{border-radius:20px;padding:12px 14px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;
+  position:relative;overflow:hidden;border:0;font:inherit;text-align:left;cursor:pointer;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile b{font-weight:600;font-size:16px;line-height:1.2}
+.tile .te{font-size:22px;line-height:1}
+.tile .tn{font-size:13px;font-weight:600;opacity:.8}
+.tile.fav{grid-row:span 2;background:var(--accent-soft);color:var(--ink)}
+.tile.fav b{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.tile.fav .tb{display:flex;flex-direction:column;gap:2px}
+.tile.fav .tn{color:var(--accent);opacity:1;font-size:15px}
+.fthumbs{display:flex}
+.fthumbs img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:3px solid var(--accent-soft);margin-right:-12px}
+.tile.all{background:var(--card);border:1px solid var(--line);color:var(--accent)}
+.tile.all .tn{opacity:1}
+.tile.edit{background:none;border:1.5px dashed var(--line);color:var(--muted);font-size:14px;font-weight:600;justify-content:center;align-items:center}
+
+/* lister (mikrokort) */
+.rows{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:12px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+  text-decoration:none;color:inherit;transition:background .12s,border-color .12s}
+.row:hover{border-color:var(--accent-soft)}
+.row.sel{background:var(--accent-soft);border-color:var(--accent-soft)}
+.rth{width:64px;height:64px;border-radius:12px;flex:none;overflow:hidden;background:var(--ph1);display:grid;place-items:center;font-size:26px}
+.rth img{width:100%;height:100%;object-fit:cover}
+.rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rtx b{font-weight:600;font-size:16px;line-height:1.25}
+.rtx small{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtx small.hint{color:var(--accent)}
+.rfav{color:#E0566F;font-size:18px;padding:0 4px}
+.rlink{font-size:14px;opacity:.7}
+.lsearch{position:relative;margin:4px 0 12px}
+.lsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.lsearch input{width:100%;font:inherit;font-size:16px;padding:11px 12px 11px 38px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.lsearch input:focus{border-color:var(--accent)}
+.cchips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 2px;padding:2px 16px 6px;scrollbar-width:none}
+.cchips::-webkit-scrollbar{display:none}
+.cchip{flex:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.cchip.favn{color:#C23D57}
+.cchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* tre paneler (tablet/computer) */
+.shell{display:grid;gap:24px;align-items:start}
+.shell.two{grid-template-columns:210px minmax(0,1fr)}
+.shell.three{grid-template-columns:220px 340px minmax(0,1fr)}
+.side,.shell.three .lp{position:sticky;top:calc(var(--hdr) + 8px);max-height:calc(100vh - var(--hdr) - 16px);overflow:auto;scrollbar-width:thin}
+.side{display:flex;flex-direction:column;gap:2px;padding-bottom:12px}
+.snav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500;background:none;border:0;font:inherit;cursor:pointer;text-align:left}
+.snav:hover{background:var(--chip)}
+.snav .se{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.snav.pal-0,.snav.pal-1,.snav.pal-2,.snav.pal-3,.snav.pal-4,.snav.pal-5,.snav.pal-6,.snav.pal-7{background:none;color:var(--ink)}
+.snav.pal-0 .se{background:var(--p0)} .snav.pal-1 .se{background:var(--p1)} .snav.pal-2 .se{background:var(--p2)} .snav.pal-3 .se{background:var(--p3)}
+.snav.pal-4 .se{background:var(--p4)} .snav.pal-5 .se{background:var(--p5)} .snav.pal-6 .se{background:var(--p6)} .snav.pal-7 .se{background:var(--p7)}
+.snav.favn .se{background:#FBE3E8;color:#C23D57} .snav .se{background:var(--chip)}
+.snav .sl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.snav .sn{color:var(--muted);font-size:13px}
+.snav.on{background:var(--accent-soft)!important;color:var(--ink);font-weight:600}
+.snav.ghost{color:var(--muted);font-size:14px;margin-top:6px}
+.sdiv{height:1px;background:var(--line);margin:6px 4px}
+.shell .lp{min-width:0}
+.dp{min-width:0}
+.dpempty{min-height:50vh;display:grid;place-content:center;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:24px}
+.dpempty .big{font-size:48px}
+@media (prefers-color-scheme: dark){.snav.favn .se{background:#3B1E27;color:#F5C4D0}.rfav{color:#F08CA0}.cchip.favn{color:#F08CA0}}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer;text-decoration:none;color:inherit}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+.chip.add{background:none;border:1px dashed var(--line);color:var(--muted)}
+.chip.cat-c{background:var(--accent-soft);font-weight:600}
+span.chip{cursor:default}
+
+/* opskrift */
+.hero{margin:14px 0 0;border-radius:20px;height:min(34vh,380px);overflow:hidden;background:linear-gradient(135deg,var(--ph1),var(--ph2))}
+.hero img{width:100%;height:100%;display:block;object-fit:cover;cursor:zoom-in}
+.hicons{display:flex;align-items:center;gap:2px}
+.hicons .icon svg{width:23px;height:23px}
+#hwake.sun-on{background:var(--gold);color:var(--gold-ink)}
+#hfav.fav-on{color:#E0566F}
+#hfav.fav-on svg{fill:currentColor}
+.mlink{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.mlink:hover{color:var(--accent)}
+.meta .dot{opacity:.5}
+.rfoot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:grid;gap:6px}
+.rfoot .mlink{margin-right:8px}
+.rfoot a{color:var(--accent);text-decoration:none}
+.pop .pdanger{color:var(--danger)}
+.detail h2{font-size:38px;line-height:1.05;margin:4px 0 6px;flex:1;min-width:0}
+.favbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);margin-top:2px}
+.favbtn.on{background:#fde2e4;border-color:#f3a5ae}
+.meta{color:var(--muted);font-size:15px;display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;align-items:center}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:999px;
+  padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.pill.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.sw{width:34px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pill.on .sw{background:var(--gold-ink)}
+.pill.on .sw::after{left:16px}
+section{margin-top:26px}
+section>h3{font-size:24px;margin:0 0 10px;display:flex;align-items:baseline;gap:8px}
+section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted)}
+.ings{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.ings li{padding:12px 14px 12px 46px;border-top:1px solid var(--line);position:relative;cursor:pointer;user-select:none}
+.ings li:first-child{border-top:0}
+.ings li::before{content:"";position:absolute;left:15px;top:15px;width:18px;height:18px;border-radius:6px;border:2px solid var(--line);transition:.15s}
+.ings li.done{color:var(--muted);text-decoration:line-through}
+.ings li.done::before{background:var(--accent);border-color:var(--accent)}
+.ings li.sub{font-weight:700;padding-left:14px;cursor:default;background:var(--chip);font-size:14px}
+.ings li.sub::before{display:none}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px;min-height:34px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.steps li:last-child{border-bottom:0;margin-bottom:0}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-6px;
+  font-family:var(--serif);color:var(--accent);font-size:32px;line-height:1}
+.notes{white-space:pre-wrap;background:var(--chip);border-radius:18px;padding:14px 16px;border-left:4px solid var(--gold)}
+.origs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.og{border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;aspect-ratio:3/4;background:var(--chip);cursor:zoom-in}
+.og img{width:100%;height:100%;object-fit:cover;display:block}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:34px;max-width:520px}
+.delrow{margin-top:26px;text-align:center}
+.linkdel{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;padding:8px}
+.linkdel:hover{color:var(--danger)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.danger{color:var(--danger)}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.6}
+
+/* bred skærm / liggende: to kolonner */
+@media (min-width:760px){
+  .hero{margin:16px 0 0;border-radius:24px;height:min(42vh,420px)}
+  .cols{display:grid;grid-template-columns:minmax(260px,2fr) 3fr;gap:36px;align-items:start}
+  .cols.one{display:block}
+}
+@media (orientation:landscape) and (max-height:540px){
+  header{position:relative}
+  #hsub{display:none!important}
+  body.v-home .bar h1{font-size:26px}
+  .hero{height:48vh}
+}
+
+/* formular */
+.form label{display:block;font-size:14px;font-weight:700;margin:20px 0 6px}
+.form .help{font-weight:400;color:var(--muted)}
+.form input[type=text],.form textarea,.sinput{
+  width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);outline:none}
+.form textarea{min-height:150px;resize:vertical}
+.form input:focus,.form textarea:focus,.sinput:focus{border-color:var(--accent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:10px}
+.imgrow{display:flex;gap:8px;flex-wrap:wrap}
+.box>div:not(:empty)+.imgrow{margin-top:10px}
+.imgrow .btn{flex:1;min-width:130px;padding:10px;font-weight:600}
+.ph{position:relative;border-radius:12px;overflow:hidden;background:var(--chip)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rm-x{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:15px;cursor:pointer}
+.dishph{aspect-ratio:4/3;max-height:340px}
+.origgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.origgrid .ph{aspect-ratio:3/4}
+.savebar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:var(--bg);margin-top:20px}
+.savebar .btn{flex:1}
+
+/* login */
+.login{max-width:380px;margin:6vh auto 0;text-align:center}
+.login img{width:96px;height:96px;border-radius:24px;box-shadow:var(--shadow)}
+.login h2{font-size:42px;margin:16px 0 4px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 24px;font-size:16px}
+
+/* bundpanel */
+#sheet{position:fixed;inset:0;z-index:40}
+#sheet .bg{position:absolute;inset:0;background:rgba(14,20,28,.45)}
+#sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);
+  border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;
+  animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.pop{position:absolute;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(23,36,51,.18);padding:6px;min-width:250px;animation:fadein .12s ease-out}
+.pop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:600;font-size:15px}
+.pop button:hover{background:var(--chip)}
+.pop button.sel{color:var(--accent)}
+.pop .ck{margin-left:auto;font-weight:700}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.sx{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:0;background:var(--chip);color:var(--muted);font-size:14px;cursor:pointer;display:none}
+@media (min-width:760px) and (hover:hover) and (pointer:fine){
+  #sheet .panel{left:50%;top:50%;right:auto;bottom:auto;width:min(560px,92vw);max-height:84vh;border-radius:24px;
+    padding:22px 24px 24px;transform:translate(-50%,-50%);animation:popin .18s ease-out;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+  #sheet .grab{display:none}
+  .sx{display:grid;place-items:center}
+  .sh{padding-right:40px}
+}
+@keyframes popin{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.aierr details{margin-top:12px;font-size:13px;color:var(--muted)}
+.aierr code{display:block;white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:10px;padding:10px;margin-top:6px;font-size:12px}
+.grecaptcha-badge{visibility:hidden}
+
+.sh{font-size:26px;margin:6px 0 12px}
+.sh2{font-size:17px;margin:22px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;width:100%}
+.opt:hover{border-color:var(--accent)}
+.opt .oi{font-size:24px;width:32px;text-align:center;flex:none}
+.opt b{display:block}
+.opt small{color:var(--muted);font-size:13px}
+.catrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.catrow .emo{font-size:22px;background:var(--chip);border:0;border-radius:12px;width:42px;height:42px;cursor:pointer;flex:none}
+.catrow .nm{flex:1;font-weight:700;min-width:0}
+.catrow .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.catrow .icon{width:36px;height:36px;font-size:16px}
+.catadd{display:flex;gap:8px;margin-top:12px}
+.catadd input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-width:0}
+.catadd .e{width:56px;text-align:center}
+.catadd .n{flex:1}
+.plist{display:grid;gap:4px;margin-top:10px}
+.plist .prow{border-radius:14px}
+.plist .prow:active{background:var(--chip)}
+.plus{color:var(--accent);font-size:22px;font-weight:700}
+.howto{padding-left:22px;margin:0 0 16px}
+.howto li{margin-bottom:12px}
+.howto svg{width:20px;height:20px;vertical-align:-4px;color:var(--accent)}
+.muted{color:var(--muted)}
+.col2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* overlays */
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;overflow:auto;display:flex;align-items:center;justify-content:center}
+#lightbox img{max-width:100%;max-height:100%}
+#lightbox .close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px}
+#toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:55;display:grid;place-items:center;color:#fff;font-weight:700}
+[hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <button id="back" class="icon" aria-label="Tilbage" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button id="home" class="icon" aria-label="Til forsiden" title="Til forsiden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button>
+    <h1 id="htitle">Opskrifter</h1>
+    <span class="hicons" id="hicons" hidden>
+      <button id="hwake" class="icon" aria-label="Hold skærmen tændt" title="Hold skærmen tændt" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+      <button id="hfav" class="icon" aria-label="Gør til favorit" title="Favorit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+      <button id="hedit" class="icon" aria-label="Rediger opskrift" title="Rediger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button>
+      <button id="hmore" class="icon" aria-label="Flere valg" title="Flere valg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+    </span>
+    <button id="gear" class="icon" aria-label="Indstillinger" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </div>
+  <div class="sub" id="hsub" hidden>Hvad skal vi lave i dag?</div>
+  <div class="searchwrap" id="searchwrap" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Søg i titel, ingredienser, tags…" autocomplete="off" enterkeyhint="search">
+  </div>
+</header>
+<main id="app"><p class="muted">Indlæser…</p></main>
+<button id="fab" aria-label="Tilføj opskrift" title="Tilføj opskrift" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><span class="fplus" aria-hidden="true">+</span></button>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="scanfile" accept="image/*" multiple hidden>
+<div id="sheet" hidden><div class="bg"></div><div class="panel"><div class="grab"></div><button class="sx" data-close aria-label="Luk">✕</button><div id="sheetbody"></div></div></div>
+<div id="lightbox" hidden><img alt=""><button class="close" aria-label="Luk">✕</button></div>
+<div id="busy" hidden>Gemmer…</div>
+<div id="toast"></div>
+
+<script type="module">
+/* ============================================================
+   FIREBASE-KONFIGURATION
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAiie7AQWXz_ikCA3eHEKgmC90hMHmuSMU",
+  authDomain: "mine-opskrifter.firebaseapp.com",
+  projectId: "mine-opskrifter",
+  storageBucket: "mine-opskrifter.firebasestorage.app",
+  messagingSenderId: "807564113966",
+  appId: "1:807564113966:web:0d437102ea4c4fd08407bf"
+};
+/* Valgfrit: reCAPTCHA v3 "site key" til Firebase App Check.
+   Lad den stå tom, indtil du har oprettet nøglen (se vejledningen). */
+const RECAPTCHA_SITE_KEY = '';
+/* ============================================================ */
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+  getRedirectResult, signOut } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc,
+  onSnapshot, setDoc, deleteDoc, getDoc, writeBatch } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const searchEl = $('#search');
+
+const DEFAULT_CATS = [
+  { name: 'Aftensmad', emoji: '🍽️' },
+  { name: 'Varmt', emoji: '🔥' },
+  { name: 'Brød', emoji: '🥖' },
+  { name: 'Kager', emoji: '🍰' },
+  { name: 'Dressinger', emoji: '🥗' }
+];
+
+let auth, db, user = null, authReady = false, loaded = false, unsub = null, setUnsub = null;
+let recipes = [];
+let categories = [];
+let activeCat = lsGet('activeCat') || null;
+let editBuiltFor = null;   // hvilken rute formularen er bygget til
+let editRoute = null;      // aktiv redigerings-rute (bruges til "vil du gemme?")
+let dirtyBase = null;      // formularens udgangspunkt
+let allowLeave = false;
+let pendingDraft = null, draftChecked = false, draftT = null;
+let ed = null;
+let pickTarget = null;
+let lastRoute = null;
+let wakeLock = null, wantWake = false;
+let sheetRefresh = null;
+let deferredPrompt = null;
+const imgCache = new Map();
+const checked = new Map();
+let userName = '';
+
+/* ---------- hjælpere ---------- */
+function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s || '').toLocaleLowerCase('da');
+const lines = s => String(s || '').split('\n').map(l => l.trim()).filter(Boolean);
+const isSub = l => /:$/.test(l);
+const nIng = arr => arr.filter(l => !isSub(l)).length;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const route = () => location.hash || '#/';
+const find = id => recipes.find(r => r.id === id);
+const recCol = () => collection(db, 'users', user.uid, 'recipes');
+const setRef = () => doc(db, 'users', user.uid, 'settings', 'main');
+const catEmoji = r => (categories.find(c => (r.categories || []).includes(c.name)) || {}).emoji || '🍲';
+const thumbHtml = r => `<div class="th">${r.thumb ? `<img src="${r.thumb}" alt="">` : catEmoji(r)}</div>`;
+// "Annes opskrifter" – men "Lars’ opskrifter", når navnet ender på s, x eller z
+const appName = () => { const n = userName.trim(); return n ? (/[sxz]$/i.test(n) ? n + '’' : n + 's') + ' opskrifter' : 'Opskrifter'; };
+function syncAppName(){
+  document.title = appName();
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute('content', appName());
+}
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2800); }
+function busy(on, txt = 'Gemmer…'){ const b = $('#busy'); b.textContent = txt; b.hidden = !on; }
+// Offline: Firestore køer skrivningen lokalt – vent kun på serveren når vi er online
+const w = p => navigator.onLine ? p : (p.catch(e => toast('Fejl: ' + e.message)), Promise.resolve());
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+    ta.remove(); return ok;
+  }
+}
+
+/* ---------- bundpanel ---------- */
+function openSheet(html){ $('#sheetbody').innerHTML = html; $('#sheet').hidden = false; document.body.style.overflow = 'hidden'; }
+function closeSheet(){ $('#sheet').hidden = true; document.body.style.overflow = ''; sheetRefresh = null; }
+$('#sheet .bg').onclick = closeSheet;
+$('#sheet .panel').addEventListener('click', e => { if (e.target.closest('[data-close]')) closeSheet(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePopover(); if (!$('#sheet').hidden) closeSheet(); } });
+
+/* ---------- læg på hjemmeskærm ---------- */
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const showBanner = () => !isStandalone() && !lsGet('installDismissed');
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
+window.addEventListener('appinstalled', () => { deferredPrompt = null; lsSet('installDismissed', '1'); toast('Appen er lagt på din hjemmeskærm 🎉'); if (route() === '#/') render(); });
+const SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+async function install(){
+  if (isStandalone()) { openSheet('<h3 class="sh">Allerede installeret ✓</h3><p>Du bruger allerede appen fra hjemmeskærmen.</p>'); return; }
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    if (outcome === 'accepted') lsSet('installDismissed', '1');
+    return;
+  }
+  const ok = '<button class="btn primary" style="width:100%" data-close>Forstået</button>';
+  openSheet(isIOS
+    ? `<h3 class="sh">Læg appen på hjemmeskærmen</h3>
+      <ol class="howto">
+        <li>Tryk på <b>Del</b>-knappen ${SHARE_SVG} i Safari (nederst eller ved adresselinjen)</li>
+        <li>Rul ned og vælg <b>Føj til hjemmeskærm</b></li>
+        <li>Tryk <b>Tilføj</b> – så ligger opskrifterne som en app 🎉</li>
+      </ol>
+      <p class="muted">Bruger du Chrome på iPhone, finder du Del-knappen i adresselinjen.</p>${ok}`
+    : `<h3 class="sh">Læg appen på startskærmen</h3>
+      <ol class="howto">
+        <li>Tryk på menuen <b>⋮</b> øverst til højre i Chrome</li>
+        <li>Vælg <b>Installér app</b> eller <b>Føj til startskærm</b></li>
+        <li>Bekræft – så ligger opskrifterne som en app 🎉</li>
+      </ol>
+      <p class="muted">I Samsung Internet hedder det <b>Tilføj side til → Startskærm</b>. På computeren finder du det i Chromes adresselinje.</p>${ok}`);
+}
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+/* ---------- billeder ---------- */
+function loadImg(src){
+  return new Promise((res, rej) => {
+    const isBlob = src instanceof Blob;
+    const url = isBlob ? URL.createObjectURL(src) : src;
+    const img = new Image();
+    img.onload = () => { if (isBlob) URL.revokeObjectURL(url); res(img); };
+    img.onerror = () => { if (isBlob) URL.revokeObjectURL(url); rej(new Error('Kunne ikke læse billedet')); };
+    img.src = url;
+  });
+}
+function draw(img, max, q){
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(img.naturalWidth * s));
+  c.height = Math.max(1, Math.round(img.naturalHeight * s));
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q);
+}
+// Komprimerer så billedet passer i ét Firestore-dokument (< 1 MB)
+async function compress(src, max, q = .85, limit = 900000){
+  const img = await loadImg(src);
+  let m = max, out = draw(img, m, q);
+  while (out.length > limit && (q > .5 || m > 300)) {
+    if (q > .5) q -= .1; else m = Math.round(m * .8);
+    out = draw(img, m, q);
+  }
+  return out;
+}
+async function loadImage(rid, iid){
+  if (!iid || !rid || !user) return null;
+  if (imgCache.has(iid)) return imgCache.get(iid);
+  try {
+    const s = await getDoc(doc(db, 'users', user.uid, 'recipes', rid, 'images', iid));
+    const d = s.data()?.data || null;
+    if (d) imgCache.set(iid, d);
+    return d;
+  } catch (e) { return null; }
+}
+function openLightbox(src){ if (!src) return; const lb = $('#lightbox'); lb.querySelector('img').src = src; lb.hidden = false; }
+$('#lightbox').addEventListener('click', e => { if (e.target.tagName !== 'IMG') $('#lightbox').hidden = true; });
+
+/* ---------- hold skærmen tændt ---------- */
+async function acquireWake(){
+  try {
+    wakeLock = await navigator.wakeLock.request('screen');
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch (e) { wakeLock = null; }
+}
+async function toggleWake(){
+  if (!('wakeLock' in navigator)) return toast('Din telefon/browser understøtter ikke dette – prøv at opdatere den');
+  wantWake = !wantWake;
+  if (wantWake) {
+    await acquireWake();
+    if (!wakeLock) { wantWake = false; toast('Kunne ikke holde skærmen tændt'); }
+    else toast('Skærmen slukker ikke, mens opskriften er åben ☀️');
+  } else {
+    try { await wakeLock?.release(); } catch (e) {}
+    wakeLock = null;
+  }
+  syncWakeBtn();
+}
+// Telefonen slipper låsen, når appen er i baggrunden – tag den igen, når man kommer tilbage
+document.addEventListener('visibilitychange', () => { if (wantWake && document.visibilityState === 'visible' && !wakeLock) acquireWake(); });
+function syncWakeBtn(){
+  const b = $('#hwake'); if (!b) return;
+  b.classList.toggle('sun-on', wantWake);
+  b.setAttribute('aria-pressed', String(wantWake));
+  b.title = wantWake ? 'Skærmen holdes tændt – tryk for at slå fra' : 'Hold skærmen tændt';
+}
+$('#hwake').onclick = toggleWake;
+function stopWake(){ wantWake = false; if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
+
+/* ---------- topbjælke ---------- */
+function chrome(view, title = appName()){
+  document.body.className = 'v-' + view;
+  $('#back').hidden = !['browse', 'detail', 'edit'].includes(view);
+  $('#home').hidden = $('#back').hidden;
+  $('#gear').hidden = !user || !['home', 'browse'].includes(view);
+  // ☀️ ♡ ✏️ ⋯ på en opskrift
+  $('#hicons').hidden = view !== 'detail';
+  $('#hsub').hidden = view !== 'home';
+  $('#searchwrap').hidden = view !== 'home';
+  $('#fab').hidden = !['home', 'browse'].includes(view);
+  $('#htitle').textContent = title;
+}
+/* Tilbage går ét skridt tilbage i appen – fx fra Lux Bløddej tilbage til Kaffebrød.
+   Hver side husker, hvor dybt man er (history.state.d), så vi ved, om der er et skridt at gå tilbage til. */
+let navDepth = 1, keepDepth = false;
+function syncDepth(){
+  const d = history.state && history.state.d;
+  if (keepDepth) { keepDepth = false; history.replaceState({ d: navDepth }, ''); return; }
+  if (d) navDepth = d;
+  else { navDepth += 1; history.replaceState({ d: navDepth }, ''); }
+}
+function replaceRoute(h){ keepDepth = true; location.replace(h); }
+function goBack(fallback){ if (navDepth > 1) history.back(); else location.hash = fallback; }
+$('#back').onclick = () => {
+  const h = route(); let m;
+  const fallback = (m = h.match(/^#\/edit\/(.+)$/)) ? '#/r/' + m[1] : '#/';
+  if (editRoute) leaveEdit(fallback, true); else goBack(fallback);
+};
+$('#home').onclick = () => { if (editRoute) leaveEdit('#/'); else location.hash = '#/'; };
+$('#fab').onclick = () => { location.hash = '#/new'; };
+$('#gear').onclick = () => openSettings();
+searchEl.addEventListener('input', () => { if (route() === '#/') renderHome(); });
+
+/* ---------- ikke-gemte ændringer ---------- */
+function formFields(){
+  if (!$('#ft')) return null;
+  return { t: $('#ft').value, i: $('#fi').value, s: $('#fs').value, p: $('#fp').value, z: $('#fz').value,
+           g: $('#fg').value, q: $('#fq').value, n: $('#fn').value };
+}
+const edState = () => JSON.stringify([formFields(), ed.cats,
+  ed.dish ? (ed.dish.id || ed.dish.data.length) : 0, ed.originals.map(o => o.id || o.data.length)]);
+const isDirty = () => !!(ed && editRoute && $('#f') && dirtyBase && edState() !== dirtyBase);
+
+function markChanged(){ clearTimeout(draftT); draftT = setTimeout(saveDraftNow, 400); }
+function saveDraftNow(){
+  clearTimeout(draftT);
+  if (!ed || !$('#f')) return;
+  if (!isDirty()) { lsSet('draft', null); return; }
+  const d = { uid: user?.uid, route: ed.r ? '#/edit/' + ed.r.id : '#/new', ts: Date.now(), f: formFields(),
+    cats: ed.cats, dish: ed.dish, originals: ed.originals, removed: ed.removed };
+  try { localStorage.setItem('draft', JSON.stringify(d)); }
+  catch (e) {
+    // For stort med billeder – gem teksten
+    const lost = (ed.dish && !ed.dish.existing) || ed.originals.some(o => !o.existing);
+    d.dish = ed.dish?.existing ? ed.dish : null;
+    d.originals = ed.originals.filter(o => o.existing);
+    d.lostImgs = lost;
+    try { localStorage.setItem('draft', JSON.stringify(d)); } catch (e2) {}
+  }
+}
+function clearDraft(){ clearTimeout(draftT); lsSet('draft', null); }
+function getDraft(){ try { const d = JSON.parse(lsGet('draft')); return d && d.uid === user?.uid ? d : null; } catch (e) { return null; } }
+
+function askUnsaved(discard){
+  openSheet(`<h3 class="sh">Vil du gemme opskriften?</h3>
+    <p class="muted" style="margin-top:-6px">Du har ændringer, der ikke er gemt endnu.</p>
+    <div class="opts">
+      <button class="btn primary" id="uSave">💾 Gem opskrift</button>
+      <button class="btn" id="uKeep">Fortsæt med at redigere</button>
+      <button class="btn danger" id="uDrop">Kassér ændringer</button>
+    </div>`);
+  $('#uSave').onclick = () => { closeSheet(); save(); };
+  $('#uKeep').onclick = closeSheet;
+  $('#uDrop').onclick = () => { closeSheet(); clearDraft(); discard(); };
+}
+function leaveEdit(target, back = false){
+  const go = () => { allowLeave = true; clearDraft(); back ? goBack(target) : (location.hash = target); };
+  if (isDirty()) askUnsaved(go); else go();
+}
+window.addEventListener('beforeunload', e => {
+  if (isDirty()) { saveDraftNow(); e.preventDefault(); e.returnValue = ''; }
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && isDirty()) saveDraftNow(); });
+
+function checkDraft(){
+  if (draftChecked) return;
+  draftChecked = true;
+  const d = getDraft(); if (!d) return;
+  if (d.route.startsWith('#/edit/') && !find(d.route.slice(7))) d.route = '#/new';
+  if (route() === d.route) {
+    pendingDraft = d;
+    editBuiltFor = null; render();
+    toast('Din kladde er hentet frem igen');
+    return;
+  }
+  const when = new Date(d.ts).toLocaleString('da-DK', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  openSheet(`<h3 class="sh">Vil du fortsætte, hvor du slap?</h3>
+    <p>Du var i gang med ${d.f?.t?.trim() ? `<b>${esc(d.f.t.trim())}</b>` : 'en ny opskrift'}, som ikke blev gemt <span class="muted">(${esc(when)})</span>.</p>
+    <div class="col2"><button class="btn" id="dDrop">Kassér</button><button class="btn primary" id="dGo">Fortsæt</button></div>`);
+  $('#dDrop').onclick = () => { clearDraft(); closeSheet(); };
+  $('#dGo').onclick = () => {
+    pendingDraft = d; closeSheet();
+    if (route() === d.route) { editBuiltFor = null; render(); } else location.hash = d.route;
+  };
+}
+
+/* ---------- router ---------- */
+function resetEdit(){ editBuiltFor = null; editRoute = null; ed = null; }
+function render(){
+  const h = route();
+  let m;
+  if (!authReady) { chrome('login'); app.innerHTML = '<p class="muted">Indlæser…</p>'; return; }
+  if (!user) { resetEdit(); chrome('login'); return renderLogin(); }
+  if (needName) { resetEdit(); chrome('login'); if (!$('#nameform')) renderName(); return; }
+  if (h === '#/new') { chrome('edit', 'Ny opskrift'); if (editBuiltFor !== h) renderEdit(null); return; }
+  if ((m = h.match(/^#\/edit\/(.+)$/))) {
+    chrome('edit', 'Rediger opskrift');
+    const r = find(m[1]);
+    if (!r) { app.innerHTML = loaded ? '<p class="muted">Opskriften findes ikke.</p>' : '<p class="muted">Indlæser…</p>'; return; }
+    if (editBuiltFor !== h) renderEdit(r);
+    return;
+  }
+  resetEdit();
+  if ((m = h.match(/^#\/r\/(.+)$/))) {
+    const r = find(m[1]);
+    chrome('detail', '');
+    if (!r) { app.innerHTML = loaded ? '<p class="muted">Opskriften findes ikke.</p>' : '<p class="muted">Indlæser…</p>'; return; }
+    return renderDetail(r);
+  }
+  if ((m = h.match(/^#\/c\/(.+)$/))) {
+    const key = m[1];
+    const next = key === '_favoritter' ? FAV : key === '_alle' ? null : decodeURIComponent(key);
+    if (next !== activeCat) { browseQ = ''; }
+    activeCat = next; lsSet('activeCat', activeCat);
+    chrome('browse', catLabel());
+    return renderBrowse();
+  }
+  chrome('home');
+  renderHome();
+}
+window.addEventListener('hashchange', () => {
+  const h = route();
+  // Er man ved at forlade en opskrift, der ikke er gemt (fx med telefonens tilbage-knap)?
+  if (!allowLeave && editRoute && h !== editRoute && isDirty()) {
+    history.pushState({ d: navDepth }, '', editRoute);
+    askUnsaved(() => { allowLeave = true; history.back(); });
+    return;
+  }
+  if (editRoute && h !== editRoute) clearDraft();
+  allowLeave = false;
+  syncDepth();
+  closePopover();
+  const listy = x => x === '#/' || /^#\/c\//.test(x);
+  if (listy(lastRoute)) scrollPos[lastRoute] = window.scrollY;
+  // Går man fra forsiden ind i en opskrift (eller videre), tømmes søgningen,
+  // så forsiden er "ren", når man kommer tilbage
+  if (lastRoute === '#/' && h !== '#/' && searchEl.value) { searchEl.value = ''; scrollPos['#/'] = 0; }
+  if (h === '#/') browseQ = '';
+  if (!/^#\/r\//.test(h)) stopWake();
+  closeSheet();
+  render();
+  if (listy(h)) { const y = scrollPos[h] || 0; requestAnimationFrame(() => window.scrollTo(0, y)); }
+  else if (!(isWide() && /^#\/r\//.test(h) && /^#\/(r|c)\//.test(lastRoute))) window.scrollTo(0, 0);
+  lastRoute = h;
+});
+
+/* ---------- login ---------- */
+const G_SVG = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+async function googleLogin(){
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  try { await signInWithPopup(auth, provider); return true; }
+  catch (err) {
+    const c = err.code || '';
+    if (c.includes('popup-blocked') || c.includes('operation-not-supported')) {
+      try { await signInWithRedirect(auth, provider); } catch (e2) { toast(authErr(e2)); }
+    } else if (!c.includes('popup-closed') && !c.includes('cancelled-popup')) toast(authErr(err));
+    return false;
+  }
+}
+function renderLogin(){
+  app.innerHTML = `<div class="login">
+    <img src="icons/icon-192.png" alt="">
+    <h2>Opskrifter</h2>
+    <p class="muted">Alle dine opskrifter samlet ét sted –<br>altid med i lommen.</p>
+    <button class="btn gbtn" id="gbtn">${G_SVG} Log ind med Google</button>
+    ${isStandalone() ? '' : '<p style="margin-top:26px"><button class="btn sm" id="linst">📲 Læg appen på hjemmeskærmen</button></p>'}
+  </div>`;
+  const li = $('#linst'); if (li) li.onclick = install;
+  $('#gbtn').onclick = async () => {
+    $('#gbtn').disabled = true;
+    await googleLogin();
+    const b = $('#gbtn'); if (b) b.disabled = false;
+  };
+}
+function authErr(e){
+  const c = e.code || '';
+  if (c.includes('network')) return 'Ingen forbindelse';
+  if (c.includes('unauthorized-domain')) return 'Domænet er ikke godkendt i Firebase (Authentication → Settings → Authorized domains)';
+  if (c.includes('operation-not-allowed')) return 'Slå Google til under Authentication → Sign-in method i Firebase';
+  return e.message || 'Noget gik galt';
+}
+
+/* ---------- dit navn (første gang man logger ind) ---------- */
+let needName = false;
+async function saveName(n){
+  userName = n.trim();
+  syncAppName();
+  await w(setDoc(setRef(), { name: userName }, { merge: true }));
+}
+function renderName(){
+  app.innerHTML = `<form class="namebox form" id="nameform">
+    <img src="icons/icon-192.png" alt="" style="width:80px;height:80px;border-radius:20px;box-shadow:var(--shadow)">
+    <h2>Velkommen 👋</h2>
+    <p class="muted">Hvad hedder du? Så står der fx <b>“Annes opskrifter”</b> øverst i appen.</p>
+    <input type="text" id="nmin" maxlength="30" placeholder="Dit fornavn" autocomplete="given-name" enterkeyhint="done" value="${esc((user?.displayName || '').split(' ')[0])}">
+    <button class="btn primary">Kom i gang</button>
+  </form>`;
+  setTimeout(() => $('#nmin')?.focus(), 50);
+  $('#nameform').onsubmit = async e => {
+    e.preventDefault();
+    const n = $('#nmin').value.trim();
+    if (!n) return toast('Skriv dit navn');
+    needName = false;
+    try { await saveName(n); } catch (err) { toast('Kunne ikke gemme navnet: ' + err.message); }
+    render();
+  };
+}
+
+/* ---------- forside: kategorier + søgning ---------- */
+const FAV = '__fav';
+const SORTS = { az: 'A–Å', new: 'Senest tilføjet', upd: 'Senest rettet', open: 'Senest åbnet' };
+let sortBy = SORTS[lsGet('sort')] ? lsGet('sort') : 'az';
+function openedMap(){ try { return JSON.parse(lsGet('opened')) || {}; } catch (e) { return {}; } }
+function markOpened(id){ const o = openedMap(); o[id] = Date.now(); lsSet('opened', JSON.stringify(o)); }
+function sortList(res){
+  const o = sortBy === 'open' ? openedMap() : null;
+  const key = { new: r => r.createdAt || 0, upd: r => r.updatedAt || r.createdAt || 0, open: r => o[r.id] || 0 }[sortBy];
+  if (key) res.sort((a, b) => key(b.r) - key(a.r));   // listen er allerede A–Å, så lige stillede står alfabetisk
+  return res;
+}
+const isDesk = () => matchMedia('(min-width:760px) and (hover:hover) and (pointer:fine)').matches;
+const SORT_ICONS = { az: '🔤', new: '🆕', upd: '✏️', open: '🕘' };
+function openSortSheet(e){
+  const pick = k => { sortBy = k; lsSet('sort', sortBy); closePopover(); closeSheet(); render(); };
+  if (isDesk() && e?.currentTarget) {
+    // Computer: lille menu lige under knappen
+    if ($('#pop')) return closePopover();
+    openPopover(e.currentTarget, Object.entries(SORTS).map(([k, v]) =>
+      `<button class="${k === sortBy ? 'sel' : ''}" data-sort="${k}"><span>${SORT_ICONS[k]}</span>${v}${k === sortBy ? '<span class="ck">✓</span>' : ''}</button>`).join(''));
+    $('#pop').querySelectorAll('[data-sort]').forEach(b => b.onclick = () => pick(b.dataset.sort));
+    return;
+  }
+  openSheet(`<h3 class="sh">Sortér opskrifter</h3>
+    <div class="opts">${Object.entries(SORTS).map(([k, v]) =>
+      `<button class="opt ${k === sortBy ? 'sel' : ''}" data-sort="${k}"><span class="oi">${SORT_ICONS[k]}</span>
+        <span style="flex:1"><b>${v}</b>${k === 'open' ? '<small>De opskrifter du sidst har kigget på</small>' : ''}</span>${k === sortBy ? '<span class="plus">✓</span>' : ''}</button>`).join('')}</div>`);
+  $('#sheetbody').querySelectorAll('[data-sort]').forEach(b => b.onclick = () => pick(b.dataset.sort));
+}
+function openPopover(anchor, html){
+  closePopover();
+  const p = document.createElement('div');
+  p.id = 'pop'; p.className = 'pop'; p.innerHTML = html;
+  document.body.appendChild(p);
+  const r = anchor.getBoundingClientRect();
+  const maxLeft = document.documentElement.clientWidth - p.offsetWidth - 12;
+  p.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  p.style.left = (Math.max(12, Math.min(r.right - p.offsetWidth, maxLeft)) + window.scrollX) + 'px';
+  setTimeout(() => document.addEventListener('pointerdown', popOutside, true), 0);
+}
+function popOutside(e){
+  if (e.target.closest('#pop')) return;
+  const anchor = e.target.closest('#sortbtn, #hmore');
+  closePopover();
+  if (anchor) { anchor.dataset.skip = '1'; setTimeout(() => delete anchor.dataset.skip, 400); }
+}
+function closePopover(){ const p = document.getElementById('pop'); if (p) p.remove(); document.removeEventListener('pointerdown', popOutside, true); }
+const isWide = () => matchMedia('(min-width:1024px)').matches;
+const isMid = () => matchMedia('(min-width:760px)').matches;
+const catKey = n => encodeURIComponent(n);
+const catLabel = () => activeCat === FAV ? 'Favoritter' : activeCat || 'Alle opskrifter';
+const catPal = name => { const i = categories.findIndex(c => c.name === name); return 'pal-' + ((i < 0 ? 0 : i + 1) % 8); };
+const scrollPos = {};
+let browseQ = '';
+
+// Søgning på tværs af titel, ingredienser, tags, trin og noter
+function searchRecipes(pool, terms){
+  const res = [];
+  for (const r of pool) {
+    const f = {
+      title: norm(r.title), tags: norm([...(r.tags || []), ...(r.categories || [])].join(' ')), ing: norm(r.ingredients),
+      steps: norm(r.steps), notes: norm(r.notes), src: norm(r.source), extra: norm([r.servings, r.time].join(' '))
+    };
+    const all = Object.values(f).join('\n');
+    if (!terms.every(t => all.includes(t))) continue;
+    let score = 0;
+    for (const t of terms) { if (f.title.includes(t)) score += 10; if (f.tags.includes(t)) score += 5; if (f.ing.includes(t)) score += 3; }
+    let hint = '';
+    if (!terms.every(t => f.title.includes(t))) {
+      const il = lines(r.ingredients).filter(l => terms.some(t => norm(l).includes(t)));
+      if (il.length) hint = il.slice(0, 2).join(' · ');
+      else if (terms.some(t => f.steps.includes(t))) hint = 'i fremgangsmåden';
+      else if (terms.some(t => f.notes.includes(t))) hint = 'i noterne';
+    }
+    res.push({ r, score, hint });
+  }
+  return res.sort((a, b) => b.score - a.score);
+}
+const termsOf = q => norm(String(q || '').trim()).split(/\s+/).filter(Boolean);
+
+// Mikrokort i listerne: billede, titel, tid og kategori, hjerte
+function rowHtml(r, hint, sel){
+  const meta = [r.time && '⏱ ' + esc(r.time), (r.categories || []).map(esc).join(', ')].filter(Boolean).join(' · ');
+  return `<a class="row ${sel ? 'sel' : ''}" href="#/r/${r.id}">
+    <div class="rth">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div>
+    <div class="rtx"><b>${esc(r.title)}</b>${meta ? `<small>${meta}</small>` : ''}${hint ? `<small class="hint">🔎 ${esc(hint)}</small>` : ''}</div>
+    ${r.fav ? '<span class="rfav" aria-label="Favorit">♥</span>' : ''}
+  </a>`;
+}
+const emptyHtml = (big, h, p) => `<div class="empty"><div class="big">${big}</div><h3>${h}</h3><p>${p}</p></div>`;
+const bannerHtml = () => showBanner() ? `<div class="banner"><div class="bi">📲</div>
+    <div class="bt"><b>Få appen på din telefon</b>Læg den på hjemmeskærmen</div>
+    <button class="btn sm" id="bInst">Tilføj</button><button class="bx" id="bX" aria-label="Luk">✕</button></div>` : '';
+function bindBanner(){
+  const bi = $('#bInst'); if (bi) bi.onclick = install;
+  const bx = $('#bX'); if (bx) bx.onclick = () => { lsSet('installDismissed', '1'); render(); };
+}
+
+/* ---------- forside (bento) ---------- */
+function renderHome(){
+  if (!loaded && !recipes.length) { app.innerHTML = '<p class="muted">Indlæser…</p>'; return; }
+  const terms = termsOf(searchEl.value);
+  if (terms.length) {
+    const res = searchRecipes(recipes, terms);
+    app.innerHTML = `<div class="listhead"><span>${plural(res.length, 'opskrift', 'opskrifter')} fundet</span></div>`
+      + (res.length ? `<div class="rows">${res.map(x => rowHtml(x.r, x.hint)).join('')}</div>`
+                    : emptyHtml('🔍', 'Intet fundet', 'Prøv et andet ord – du kan søge i titler, ingredienser, trin og tags.'));
+    return;
+  }
+  if (!recipes.length) {
+    app.innerHTML = emptyHtml('🧑‍🍳', 'Din kogebog er tom', 'Tryk på den runde knap med kokkehuen nederst for at tilføje din første opskrift.') + bannerHtml();
+    bindBanner(); return;
+  }
+  const op = openedMap();
+  const recent = recipes.filter(r => op[r.id]).sort((a, b) => op[b.id] - op[a.id]).slice(0, 10);
+  const favs = recipes.filter(r => r.fav);
+  const count = name => recipes.filter(r => (r.categories || []).includes(name)).length;
+  app.innerHTML = `
+    ${recent.length ? `<section class="hsec"><h3>Senest åbnet</h3><div class="recent">${recent.map(r =>
+      `<a class="rc" href="#/r/${r.id}"><div class="rci">${r.thumb ? `<img src="${r.thumb}" alt="" loading="lazy">` : `<span>${catEmoji(r)}</span>`}</div><span class="rcn">${esc(r.title)}</span></a>`).join('')}</div></section>` : ''}
+    <section class="hsec"><h3>Din kogebog</h3><div class="bento">
+      <a class="tile fav" href="#/c/_favoritter">
+        <div class="fthumbs">${favs.filter(r => r.thumb).slice(0, 3).map(r => `<img src="${r.thumb}" alt="">`).join('')}</div>
+        <div class="tb"><span class="tn">♥ ${favs.length}</span><b>Favoritter</b></div></a>
+      ${categories.map(c => `<a class="tile ${catPal(c.name)}" href="#/c/${catKey(c.name)}"><span class="te">${c.emoji}</span><b>${esc(c.name)}</b><span class="tn">${count(c.name)}</span></a>`).join('')}
+      <a class="tile all" href="#/c/_alle"><b>Alle opskrifter</b><span class="tn">${recipes.length} →</span></a>
+      <button class="tile edit" id="editcats">✏️ Rediger kategorier</button>
+    </div></section>
+    ${bannerHtml()}`;
+  $('#editcats').onclick = openSettings;
+  bindBanner();
+}
+
+/* ---------- gennemse: kategorier · liste · opskrift ---------- */
+function browsePool(){
+  return activeCat === FAV ? recipes.filter(r => r.fav)
+    : activeCat ? recipes.filter(r => (r.categories || []).includes(activeCat)) : recipes;
+}
+function listBody(selId){
+  const pool = browsePool(), terms = termsOf(browseQ);
+  const res = terms.length ? searchRecipes(pool, terms) : sortList(pool.map(r => ({ r })));
+  let body;
+  if (!loaded && !recipes.length) body = '<p class="muted">Indlæser…</p>';
+  else if (!res.length) body = activeCat === FAV && !terms.length
+    ? emptyHtml('🤍', 'Ingen favoritter endnu', 'Tryk på hjertet ved en opskrift for at samle den her.')
+    : emptyHtml('🔍', 'Intet fundet', terms.length ? 'Ingen opskrifter matcher din søgning.' : 'Der er ingen opskrifter i denne kategori endnu.');
+  else body = `<div class="rows">${res.map(x => rowHtml(x.r, x.hint, x.r.id === selId)).join('')}</div>`;
+  return { res, html: `<div class="listhead"><span>${plural(res.length, 'opskrift', 'opskrifter')}</span>
+      <span class="lhr">${terms.length ? '' : `<button class="linkbtn" id="sortbtn">↕︎ ${SORTS[sortBy]}</button>`}</span></div>${body}` };
+}
+function listPanel(selId){
+  const b = listBody(selId);
+  return { res: b.res, html: `<div class="lsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="lq" type="search" placeholder="Søg i ${esc(catLabel().toLocaleLowerCase('da'))}…" value="${esc(browseQ)}" autocomplete="off" enterkeyhint="search"></div>
+      <div id="lpbody">${b.html}</div>` };
+}
+function bindListBody(res){
+  const sb = $('#sortbtn'); if (sb) sb.onclick = e => { if (sb.dataset.skip) return; openSortSheet(e); };
+}
+function bindList(lp, selId){
+  bindListBody(lp.res);
+  const q = $('#lq');
+  if (q) q.oninput = () => { browseQ = q.value; const b = listBody(selId); $('#lpbody').innerHTML = b.html; bindListBody(b.res); };
+  app.querySelectorAll('#editcats, #editcats2').forEach(b => b.onclick = openSettings);
+}
+function navItems(){
+  const count = name => recipes.filter(r => (r.categories || []).includes(name)).length;
+  return [
+    { key: '_favoritter', label: 'Favoritter', emoji: '♥', n: recipes.filter(r => r.fav).length, cls: 'favn', on: activeCat === FAV },
+    { key: '_alle', label: 'Alle', emoji: '📚', n: recipes.length, cls: '', on: !activeCat },
+    ...categories.map(c => ({ key: catKey(c.name), label: c.name, emoji: c.emoji, n: count(c.name), cls: catPal(c.name), on: activeCat === c.name }))
+  ];
+}
+function sideHtml(){
+  return `<nav class="side" aria-label="Kategorier">${navItems().map((it, i) =>
+    `${i === 2 ? '<div class="sdiv"></div>' : ''}<a class="snav ${it.cls} ${it.on ? 'on' : ''}" href="#/c/${it.key}"><span class="se">${it.emoji}</span><span class="sl">${esc(it.label)}</span><span class="sn">${it.n}</span></a>`).join('')}
+    <button class="snav ghost" id="editcats2">✏️ Rediger kategorier</button></nav>`;
+}
+function renderBrowse(){
+  const lp = listPanel(null);
+  if (isMid()) {
+    app.innerHTML = `<div class="shell ${isWide() ? 'three' : 'two'}">${sideHtml()}<section class="lp">${lp.html}</section>
+      ${isWide() ? `<section class="dp"><div class="dpempty"><div class="big">🍽️</div><p>Vælg en opskrift i listen</p></div></section>` : ''}</div>`;
+  } else {
+    app.innerHTML = `<div class="cchips">${navItems().map(it => `<a class="cchip ${it.cls} ${it.on ? 'on' : ''}" href="#/c/${it.key}">${it.emoji} ${esc(it.label)}</a>`).join('')}</div>
+      <section class="lp">${lp.html}</section>`;
+    const on = app.querySelector('.cchip.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  }
+  bindList(lp, null);
+}
+// Skift mellem telefon/tablet/computer-opsætning når vinduet ændrer størrelse
+let layoutKey = (isWide() ? 'w' : '') + (isMid() ? 'm' : '');
+window.addEventListener('resize', () => {
+  const k = (isWide() ? 'w' : '') + (isMid() ? 'm' : '');
+  if (k !== layoutKey) { layoutKey = k; if (!editRoute) render(); }
+});
+new ResizeObserver(() => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px')).observe(document.querySelector('header'));
+
+/* ---------- indstillinger + kategorier ---------- */
+async function saveCats(list){
+  categories = list;
+  try { await w(setDoc(setRef(), { categories: list }, { merge: true })); }
+  catch (e) { toast('Kunne ikke gemme kategorier: ' + e.message); }
+}
+async function rewriteRecipeCats(fn){
+  const b = writeBatch(db); let n = 0;
+  for (const r of recipes) {
+    const old = r.categories || [];
+    const nu = fn(old);
+    if (nu.join('\u0001') !== old.join('\u0001')) { b.update(doc(recCol(), r.id), { categories: nu }); n++; }
+  }
+  if (n) await w(b.commit());
+}
+function openSettings(){
+  openSheet('');
+  const bind = (sel, mk) => $('#sheetbody').querySelectorAll(sel).forEach(b => b.onclick = mk(b));
+  const draw = () => {
+    $('#sheetbody').innerHTML = `
+      <h3 class="sh">Kategorier</h3>
+      <div>${categories.map((c, i) => {
+        const cnt = recipes.filter(r => (r.categories || []).includes(c.name)).length;
+        return `<div class="catrow">
+          <button class="emo" data-emo="${i}" aria-label="Skift ikon">${c.emoji}</button>
+          <div class="nm">${esc(c.name)}<small>${plural(cnt, 'opskrift', 'opskrifter')}</small></div>
+          ${i ? `<button class="icon" data-up="${i}" aria-label="Flyt op">↑</button>` : ''}
+          <button class="icon" data-ren="${i}" aria-label="Omdøb">✏️</button>
+          <button class="icon" data-del="${i}" aria-label="Slet">🗑</button>
+        </div>`; }).join('') || '<p class="muted">Ingen kategorier endnu.</p>'}</div>
+      <form class="catadd" id="catadd">
+        <input class="e" id="ce" placeholder="🍴" maxlength="4" aria-label="Ikon">
+        <input class="n" id="cn" placeholder="Ny kategori, fx Supper" aria-label="Navn">
+        <button class="btn primary sm">Tilføj</button>
+      </form>
+      <h3 class="sh2">Dit navn</h3>
+      <form class="catadd" id="nmform" style="margin-top:0">
+        <input class="n" id="nmset" maxlength="30" value="${esc(userName)}" placeholder="Dit fornavn" aria-label="Dit navn">
+        <button class="btn sm">Gem</button>
+      </form>
+      <h3 class="sh2">App</h3>
+      <button class="btn" style="width:100%" id="sInst">📲 Læg appen på hjemmeskærmen</button>
+      <h3 class="sh2">Konto</h3>
+      <p class="muted" style="margin:0 0 8px">Logget ind som ${esc(user?.email)}</p>
+      ${RECAPTCHA_SITE_KEY ? '<p class="muted" style="font-size:12px;margin:-2px 0 8px">Beskyttet af reCAPTCHA – Googles <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privatlivspolitik</a> og <a href="https://policies.google.com/terms" target="_blank" rel="noopener">vilkår</a> gælder.</p>' : ''}
+      <button class="btn danger" style="width:100%" id="sOut">Log ud</button>`;
+    $('#catadd').onsubmit = async e => {
+      e.preventDefault();
+      const name = $('#cn').value.trim(), emoji = $('#ce').value.trim() || '🍴';
+      if (!name) return toast('Skriv et navn');
+      if (categories.some(c => norm(c.name) === norm(name))) return toast('Den kategori findes allerede');
+      await saveCats([...categories, { name, emoji }]); draw();
+    };
+    bind('[data-emo]', b => async () => {
+      const i = +b.dataset.emo, e = prompt('Vælg et nyt ikon (emoji)', categories[i].emoji);
+      if (!e || !e.trim()) return;
+      await saveCats(categories.map((c, j) => j === i ? { ...c, emoji: e.trim() } : c)); draw();
+    });
+    bind('[data-up]', b => async () => {
+      const i = +b.dataset.up, list = [...categories];
+      [list[i - 1], list[i]] = [list[i], list[i - 1]];
+      await saveCats(list); draw();
+    });
+    bind('[data-ren]', b => async () => {
+      const i = +b.dataset.ren, old = categories[i].name;
+      const nu = (prompt('Nyt navn', old) || '').trim();
+      if (!nu || nu === old) return;
+      if (categories.some((c, j) => j !== i && norm(c.name) === norm(nu))) return toast('Den kategori findes allerede');
+      busy(true);
+      try {
+        await saveCats(categories.map((c, j) => j === i ? { ...c, name: nu } : c));
+        await rewriteRecipeCats(a => a.map(x => x === old ? nu : x));
+        if (activeCat === old) { activeCat = nu; lsSet('activeCat', nu); }
+      } catch (e) { toast('Fejl: ' + e.message); }
+      busy(false); draw();
+    });
+    bind('[data-del]', b => async () => {
+      const i = +b.dataset.del, name = categories[i].name;
+      if (!confirm(`Slet kategorien "${name}"?\nOpskrifterne bliver ikke slettet.`)) return;
+      busy(true, 'Sletter…');
+      try {
+        await saveCats(categories.filter((_, j) => j !== i));
+        await rewriteRecipeCats(a => a.filter(x => x !== name));
+        if (activeCat === name) { activeCat = null; lsSet('activeCat', null); }
+      } catch (e) { toast('Fejl: ' + e.message); }
+      busy(false); draw();
+    });
+    $('#nmform').onsubmit = async e => {
+      e.preventDefault();
+      const n = $('#nmset').value.trim();
+      if (!n) return toast('Skriv dit navn');
+      try { await saveName(n); toast('Navnet er gemt'); render(); } catch (err) { toast('Fejl: ' + err.message); }
+    };
+    $('#sInst').onclick = install;
+    $('#sOut').onclick = () => { if (confirm('Log ud?')) { closeSheet(); signOut(auth); } };
+  };
+  sheetRefresh = draw;
+  draw();
+}
+
+/* ---------- fælles visning af en opskrift ---------- */
+function ingListHtml(arr, pre, chk){
+  return `<ul class="ings">${arr.map((l, i) => isSub(l)
+    ? `<li class="sub">${esc(l)}</li>`
+    : `<li data-k="${pre}:${i}" class="${chk.has(pre + ':' + i) ? 'done' : ''}">${esc(l)}</li>`).join('')}</ul>`;
+}
+const stepsHtml = arr => `<ol class="steps">${arr.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+function recipeHtml(r, o){
+  const ings = lines(r.ingredients), steps = lines(r.steps);
+  const src = String(r.source || '').trim();
+  const srcHtml = /^https?:\/\//i.test(src) ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(src)}</a>` : esc(src);
+  const colA = ings.length ? `<section><h3>Ingredienser</h3>${ingListHtml(ings, 'm', o.chk)}</section>` : '';
+  const colB = (steps.length ? `<section><h3>Fremgangsmåde</h3>${stepsHtml(steps)}</section>` : '')
+    + (r.notes ? `<section><h3>Noter</h3><div class="notes">${esc(r.notes)}</div></section>` : '')
+    + (o.extraB || '');
+  const catLink = c => { const e = (categories.find(x => x.name === c) || {}).emoji || ''; const t = `${e ? e + ' ' : ''}${esc(c)}`;
+    return `<button class="mlink" data-cat="${esc(c)}">${t}</button>`; };
+  const tagLink = t => `<button class="mlink" data-tag="${esc(t)}">#${esc(t)}</button>`;
+  const meta = [...(r.categories || []).map(catLink), r.time && '<span>⏱ ' + esc(r.time) + '</span>', r.servings && '<span>🍽 ' + esc(r.servings) + '</span>'].filter(Boolean);
+  const foot = [
+    (r.tags || []).length && `<div>${r.tags.map(tagLink).join(' ')}</div>`,
+    src && `<div>Kilde: ${srcHtml}</div>`
+  ].filter(Boolean);
+  return `<article class="detail">
+    <h2>${esc(r.title)}</h2>
+    ${meta.length ? `<div class="meta">${meta.join('<span class="dot">·</span>')}</div>` : ''}
+    ${o.hero ? `<div class="hero"><img id="hero" src="${o.hero}" alt=""></div>` : ''}
+    <div class="cols ${colA ? '' : 'one'}"><div class="col-a">${colA}</div><div class="col-b">${colB}</div></div>
+    ${foot.length ? `<footer class="rfoot">${foot.join('')}</footer>` : ''}
+  </article>`;
+}
+function bindRecipeCommon(ckey){
+  syncWakeBtn();
+  app.querySelectorAll('.ings li[data-k]').forEach(li => li.onclick = () => {
+    const k = li.dataset.k, s = checked.get(ckey) || new Set();
+    s.has(k) ? s.delete(k) : s.add(k); checked.set(ckey, s); li.classList.toggle('done');
+  });
+}
+
+/* ---------- egen opskrift ---------- */
+function renderDetail(r){
+  const origs = r.originalIds || [];
+  const extraB = (origs.length ? `<section><h3>Original opskrift</h3><div class="origs">${origs.map(id =>
+        `<button class="og" data-id="${id}"><img data-img="${id}" alt="Original opskrift"></button>`).join('')}</div></section>` : '')
+    ;
+  markOpened(r.id);
+  const detailHtml = recipeHtml(r, {
+    chk: checked.get(r.id) || new Set(), extraB,
+    hero: r.dishId ? (imgCache.get(r.dishId) || r.thumb || 'data:image/gif;base64,R0lGODlhAQABAAAAACw=') : null
+  });
+  if (isWide()) {
+    const lpScroll = $('.lp')?.scrollTop || 0;
+    const lp = listPanel(r.id);
+    app.innerHTML = `<div class="shell three">${sideHtml()}<section class="lp">${lp.html}</section><section class="dp">${detailHtml}</section></div>`;
+    bindList(lp, r.id);
+    const lpEl = $('.lp'); lpEl.scrollTop = lpScroll;
+    const sel = lpEl.querySelector('.row.sel');
+    if (sel && (sel.offsetTop < lpEl.scrollTop || sel.offsetTop > lpEl.scrollTop + lpEl.clientHeight - 60)) sel.scrollIntoView({ block: 'center' });
+  } else app.innerHTML = detailHtml;
+  bindRecipeCommon(r.id);
+  const syncFav = () => { const b = $('#hfav'); b.classList.toggle('fav-on', !!r.fav); b.setAttribute('aria-pressed', String(!!r.fav));
+    b.setAttribute('aria-label', r.fav ? 'Fjern fra favoritter' : 'Gør til favorit'); };
+  syncFav();
+  $('#hedit').onclick = () => { location.hash = '#/edit/' + r.id; };
+  $('#hmore').onclick = e => {
+    if (e.currentTarget.dataset.skip) return;
+    openPopover(e.currentTarget, `<button data-act="share"><span>💬</span>Send som tekst</button>
+      <button data-act="del" class="pdanger"><span>🗑</span>Slet opskrift</button>`);
+    $('#pop').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+      closePopover();
+      ({ share: () => shareText(r), del: () => deleteRecipe(r) })[b.dataset.act]();
+    });
+  };
+  $('#hfav').onclick = async () => {
+    const on = !r.fav;
+    r.fav = on; syncFav();
+    toast(on ? 'Tilføjet til favoritter ❤️' : 'Fjernet fra favoritter');
+    try { await w(setDoc(doc(recCol(), r.id), { fav: on }, { merge: true })); }
+    catch (e) { toast('Fejl: ' + e.message); }
+  };
+  app.querySelectorAll('.detail [data-tag]').forEach(b => b.onclick = () => { searchEl.value = b.dataset.tag; scrollPos['#/'] = 0; location.hash = '#/'; });
+  app.querySelectorAll('.detail [data-cat]').forEach(b => b.onclick = () => { location.hash = '#/c/' + catKey(b.dataset.cat); });
+  if (r.dishId) {
+    const hero = $('#hero');
+    hero.onclick = () => openLightbox(imgCache.get(r.dishId) || hero.src);
+    if (!imgCache.has(r.dishId)) loadImage(r.id, r.dishId).then(d => { const el = $('#hero'); if (el && d) el.src = d; });
+  }
+  origs.forEach(id => loadImage(r.id, id).then(d => { const el = app.querySelector(`img[data-img="${id}"]`); if (el && d) el.src = d; }));
+  app.querySelectorAll('.og').forEach(b => b.onclick = async () => openLightbox(await loadImage(r.id, b.dataset.id)));
+}
+
+async function deleteRecipe(r){
+  if (!confirm(`Slet "${r.title}"? Det kan ikke fortrydes.`)) return;
+  busy(true, 'Sletter…');
+  try {
+    const ref = doc(recCol(), r.id);
+    const ids = [r.dishId, ...(r.originalIds || [])].filter(Boolean);
+    await w(Promise.all(ids.map(id => deleteDoc(doc(ref, 'images', id)))));
+    await w(deleteDoc(ref));
+    replaceRoute('#/');
+    toast('Opskriften er slettet');
+  } catch (e) { toast('Fejl: ' + e.message); }
+  busy(false);
+}
+
+/* ---------- send som tekst ---------- */
+function recipeText(r){
+  const out = [r.title.toUpperCase()];
+  const meta = [r.servings && 'Portioner: ' + r.servings, r.time && 'Tid: ' + r.time].filter(Boolean).join(' · ');
+  if (meta) out.push(meta);
+  const ing = lines(r.ingredients), st = lines(r.steps);
+  if (ing.length) { out.push('', 'Ingredienser:'); ing.forEach(l => out.push(isSub(l) ? '\n' + l : '• ' + l)); }
+  if (st.length) { out.push('', 'Fremgangsmåde:'); st.forEach((l, i) => out.push(`${i + 1}. ${l}`)); }
+  if (r.notes) out.push('', 'Noter:', r.notes);
+  if (r.source) out.push('', 'Kilde: ' + r.source);
+  return out.join('\n');
+}
+async function shareText(r){
+  const t = recipeText(r);
+  if (navigator.share) { try { await navigator.share({ title: r.title, text: t }); } catch (e) {} return; }
+  if (await copyText(t)) toast('Opskriften er kopieret – indsæt den i en besked');
+}
+
+/* ---------- scan opskrift med Gemini (Firebase AI Logic) ---------- */
+/* Modeller i prioriteret rækkefølge – alle er gratis på Spark-planen.
+   Er den første overbelastet, prøver appen igen og derefter den næste. */
+const AI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash'];
+const AI_MODEL = AI_MODELS[0];
+const aiModels = {};
+let aiInst = null;
+async function getModel(name){
+  if (aiModels[name]) return aiModels[name];
+  const { getAI, getGenerativeModel, GoogleAIBackend } = await import('https://www.gstatic.com/firebasejs/12.12.1/firebase-ai.js');
+  if (!aiInst) aiInst = getAI(fb, { backend: new GoogleAIBackend() });
+  aiModels[name] = getGenerativeModel(aiInst, { model: name, generationConfig: { responseMimeType: 'application/json', temperature: 0.1 } });
+  return aiModels[name];
+}
+const errText = e => String(((e && e.code) || '') + ' ' + ((e && e.message) || e));
+const isBusy = e => /\[(500|502|503|504)\b|\b(500|503) \]|high demand|overloaded|UNAVAILABLE|try again later|DEADLINE_EXCEEDED|INTERNAL/i.test(errText(e));
+const isQuota = e => /\[429\b|\b429 \]|quota|RESOURCE_EXHAUSTED/i.test(errText(e));
+const isNoModel = e => /\[404\b|\b404 \]|NOT_FOUND|is not found|not supported for generateContent/i.test(errText(e));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function scanPrompt(){
+  return `Du er hjælper i en dansk opskrifts-app. Du får billeder (fx fotos af en kogebog, et opskriftskort, håndskrift eller et skærmbillede) eller tekst med en eller flere opskrifter.
+Udtræk hver opskrift præcist, som den står. Opfind ikke ingredienser, mængder eller trin. Ret kun åbenlyse stavefejl.
+Svar KUN med JSON i dette format:
+{"recipes":[{"title":"","servings":"","time":"","ingredients":[""],"steps":[""],"notes":"","categories":[""],"tags":[""]}]}
+Regler:
+- ingredients: én ingrediens pr. element med mængde og enhed, fx "500 g hvedemel". Har opskriften delafsnit (fx Dej, Fyld, Glasur), så indsæt afsnittets navn som eget element, der slutter med kolon, fx "Fyld:".
+- steps: ét trin pr. element, uden nummerering foran.
+- servings fx "4 pers." eller "20 stk.", time fx "45 min" – tom streng hvis det ikke står der.
+- notes: tips eller bemærkninger fra opskriften, ellers tom streng.
+- categories: 0-2 der passer bedst, og KUN fra denne liste: ${JSON.stringify(categories.map(c => c.name))}.
+- tags: 0-3 korte ord med små bogstaver.
+- Behold opskriftens eget sprog.
+- Hører flere billeder til samme opskrift (fx side 1 og side 2), så saml dem til én opskrift.
+- Står der flere forskellige opskrifter, så returnér dem hver for sig. Er der ingen opskrift, så returnér {"recipes":[]}.`;
+}
+async function aiExtract({ images = [], text = '' }, onStatus){
+  const parts = [{ text: scanPrompt() }];
+  for (const d of images) parts.push({ inlineData: { mimeType: 'image/jpeg', data: d.split(',')[1] } });
+  if (text) parts.push({ text: 'Opskriftstekst:\n' + text });
+  let res = null, lastErr = null;
+  models: for (let mi = 0; mi < AI_MODELS.length; mi++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const model = await getModel(AI_MODELS[mi]);
+        res = await model.generateContent(parts);
+        break models;
+      } catch (e) {
+        lastErr = e;
+        console.warn('Gemini (' + AI_MODELS[mi] + ') fejlede:', errText(e));
+        if (isBusy(e) && attempt === 0) { onStatus && onStatus('Gemini har travlt – prøver igen…'); await sleep(2500); continue; }
+        if ((isBusy(e) || isQuota(e) || isNoModel(e)) && mi < AI_MODELS.length - 1) { onStatus && onStatus('Prøver en anden Gemini-model…'); continue models; }
+        throw e;
+      }
+    }
+  }
+  if (!res) throw lastErr;
+  const raw = res.response.text().trim().replace(/^```(?:json)?\s*/i, '').replace(/```$/, '');
+  const json = JSON.parse(raw);
+  const list = Array.isArray(json) ? json : (json.recipes || []);
+  const str = v => v == null ? '' : String(v).trim();
+  const arr = v => (Array.isArray(v) ? v : str(v).split('\n')).map(str).filter(Boolean);
+  return list.map(x => ({
+    title: str(x.title), servings: str(x.servings), time: str(x.time), notes: str(x.notes),
+    ingredients: arr(x.ingredients).join('\n'),
+    steps: arr(x.steps).map(l => l.replace(/^\d+[.)]\s*/, '')).join('\n'),
+    categories: arr(x.categories).map(n => (categories.find(c => norm(c.name) === norm(n)) || {}).name).filter(Boolean),
+    tags: arr(x.tags).map(t => t.toLocaleLowerCase('da').replace(/^#/, ''))
+  })).filter(x => x.title || x.ingredients || x.steps);
+}
+function aiErrInfo(e){
+  const raw = String(((e && e.code) || '') + ' ' + ((e && e.message) || e)).trim();
+  const stop = true;
+  if (!navigator.onLine) return { stop, title: 'Ingen internetforbindelse', text: 'Scanning kræver internet. Prøv igen, når du er online.', raw };
+  if (/app[\s_-]?check|UNAUTHENTICATED|\b401\b/i.test(raw))
+    return { stop, title: 'App Check blokerer scanningen', raw,
+      text: 'Firebase App Check står på <b>Enforced</b> for Firebase AI Logic, så Gemini afviser appen.<br><br>Gå til Firebase-konsollen → <b>App Check</b> → fanen <b>APIs</b> → <b>Firebase AI Logic</b> og vælg <b>Unenforce</b>. Det kan tage et par minutter, før det virker.' };
+  if (isBusy(e))
+    return { stop, title: 'Gemini har travlt lige nu', raw,
+      text: 'Googles Gemini er overbelastet i øjeblikket. Det sker af og til og går over af sig selv – der er ikke noget galt med din opsætning.<br><br>Appen har allerede prøvet igen og med andre modeller. Prøv igen om et par minutter.' };
+  if (isQuota(e))
+    return { stop, title: 'Dagens gratis forbrug er brugt', text: 'Gemini har et dagligt loft på den gratis plan. Prøv igen senere – typisk i morgen.', raw };
+  if (/api[-_ ]?not[-_ ]?enabled|SERVICE_DISABLED|has not been used in project|API has not been used|is disabled\b/i.test(raw))
+    return { stop, title: 'Firebase AI Logic er ikke slået til', raw,
+      text: 'Gå til Firebase-konsollen → <b>AI Logic</b> → <b>Get started</b>, og vælg <b>Gemini Developer API</b>.' };
+  if (/\b403\b|PERMISSION_DENIED|forbidden/i.test(raw))
+    return { stop, title: 'Gemini afviste forespørgslen', raw,
+      text: 'Tjek i Firebase-konsollen:<br>• <b>App Check → APIs → Firebase AI Logic</b> må ikke stå på <b>Enforced</b> (vælg <b>Unenforce</b>).<br>• <b>AI Logic</b> skal være slået til med <b>Gemini Developer API</b>.' };
+  if (isNoModel(e))
+    return { stop, title: 'Gemini-modellerne blev ikke fundet', raw,
+      text: `Ingen af modellerne (${AI_MODELS.map(esc).join(', ')}) svarede. Google kan have udskiftet dem – sig til, så retter jeg det.` };
+  if (/Failed to fetch|NetworkError|dynamically imported/i.test(raw))
+    return { stop, title: 'Kunne ikke forbinde til Gemini', text: 'Tjek din internetforbindelse og prøv igen.', raw };
+  if (e instanceof SyntaxError)
+    return { stop: false, title: 'Gemini svarede uklart', text: 'Prøv igen, gerne med et skarpere eller lysere billede.', raw };
+  return { stop: false, title: 'Kunne ikke læse opskriften', text: 'Noget gik galt. Prøv igen om lidt.', raw };
+}
+function showAiError(e){
+  const i = aiErrInfo(e);
+  console.warn('Scanning fejlede:', e);
+  openSheet(`<div class="aierr"><h3 class="sh">${i.title}</h3><p>${i.text}</p>
+    <details><summary>Teknisk fejlbesked</summary><code>${esc(i.raw)}</code></details></div>
+    <button class="btn primary" style="width:100%;margin-top:16px" data-close>Forstået</button>`);
+}
+let scanTarget = 'form';
+function pickScan(target, camera){
+  const i = $('#scanfile');
+  i.value = '';
+  camera ? i.setAttribute('capture', 'environment') : i.removeAttribute('capture');
+  i.multiple = !camera;
+  scanTarget = target;
+  i.click();
+}
+$('#scanfile').addEventListener('change', async () => {
+  const files = [...$('#scanfile').files];
+  if (!files.length) return;
+  if (!ed) return;
+  busy(true, 'Gør billederne klar…');
+  try {
+    const imgs = [];
+    for (const f of files) imgs.push(await compress(f, 2200));
+    busy(true, '✨ Gemini læser opskriften…');
+    const found = await aiExtract({ images: imgs }, t => busy(true, '✨ ' + t));
+    busy(false);
+    if (!found.length) return toast('Jeg kunne ikke finde en opskrift på billedet – prøv et skarpere foto');
+    applyScan(found[0], imgs, found.length);
+  } catch (e) { busy(false); showAiError(e); }
+});
+function applyScan(x, imgs, total){
+  const f = formFields();
+  const typed = f && (f.t.trim() || f.i.trim() || f.s.trim());
+  if (typed && !confirm('Vil du erstatte det, du allerede har skrevet, med den scannede opskrift?')) return;
+  $('#ft').value = x.title; $('#fi').value = x.ingredients; $('#fs').value = x.steps;
+  $('#fp').value = x.servings; $('#fz').value = x.time; $('#fn').value = x.notes;
+  $('#fg').value = x.tags.join(', ');
+  if (x.categories.length) ed.cats = x.categories;
+  for (const d of imgs) ed.originals.push({ data: d });
+  drawCats(); drawEditImgs(); markChanged();
+  $('#ft').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if ($('#fg').value || $('#fq').value) showMore();
+  toast(total > 1 ? `Fandt ${total} opskrifter – den første er udfyldt` : 'Udfyldt ✓ Tjek den igennem og tryk Gem');
+}
+function openTextScan(){
+  openSheet(`<h3 class="sh">Indsæt opskriften som tekst</h3>
+    <p class="muted" style="margin-top:-6px">Kopiér fx fra en hjemmeside, en mail eller en besked – så sætter Gemini den pænt op.</p>
+    <div class="form"><textarea id="scantext" class="big" placeholder="Indsæt opskriften her…"></textarea></div>
+    <button class="btn primary" style="width:100%;margin-top:10px" id="scango">✨ Udfyld opskriften</button>`);
+  $('#scango').onclick = async () => {
+    const t = $('#scantext').value.trim();
+    if (!t) return toast('Indsæt først noget tekst');
+    closeSheet(); busy(true, '✨ Gemini læser opskriften…');
+    try {
+      const found = await aiExtract({ text: t }, m => busy(true, '✨ ' + m));
+      busy(false);
+      if (!found.length) return toast('Jeg kunne ikke finde en opskrift i teksten');
+      applyScan(found[0], [], found.length);
+    } catch (e) { busy(false); showAiError(e); }
+  };
+}
+/* ---------- tilføj / rediger ---------- */
+const AI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 8.5 19l-1.44-4.94L2 12.5l5.06-1.44L8.5 6l1.44 5.06L15 12.5z"/><path d="M18 3v4M16 5h4M19 15v4M17 17h4"/></svg>';
+function showMore(){
+  const box = $('#morebox'), b = $('#morebtn');
+  if (!box || !box.hidden) return;
+  box.hidden = false; if (b) b.hidden = true;
+}
+function renderEdit(r){
+  editBuiltFor = editRoute = route();
+  dirtyBase = null;
+  const src = r || {};
+  ed = {
+    r,
+    dish: r?.dishId ? { id: r.dishId, existing: true } : null,
+    originals: (r?.originalIds || []).map(id => ({ id, existing: true })),
+    removed: [],
+    cats: [...(src.categories || [])]
+  };
+  if (!r && activeCat && activeCat !== FAV) ed.cats = [activeCat];
+  app.innerHTML = `<form id="f" class="form" autocomplete="off">
+    <div class="ftop">
+      <label for="ft">Titel</label>
+      ${!r ? `<button type="button" class="aibtn" id="aibtn" aria-expanded="false" aria-controls="scanbox" aria-label="Lad AI udfylde opskriften fra et billede" title="Udfyld med AI">${AI_SVG}</button>` : ''}
+    </div>
+    ${!r ? `<div class="scanbox" id="scanbox" hidden>
+      <div class="scant"><b>✨ Lad AI udfylde opskriften</b><small>Tag et billede af en opskrift – fra en bog, et kort eller en skærm. Du tjekker den igennem, før du gemmer.</small></div>
+      <div class="imgrow">
+        <button type="button" class="btn primary" data-scan="cam">📷 Tag billede</button>
+        <button type="button" class="btn" data-scan="pick">🖼️ Vælg billede</button>
+        <button type="button" class="btn" data-scan="text">📋 Indsæt tekst</button>
+      </div>
+    </div>` : ''}
+    <input type="text" id="ft" required placeholder="Fx Lasagne" enterkeyhint="next">
+
+    <label>Kategori</label>
+    <div class="chips" id="catbox" style="margin:0"></div>
+
+    <label for="fi">Ingredienser <span class="help">– én pr. linje</span></label>
+    <textarea id="fi" placeholder="500 g hakket oksekød&#10;1 løg&#10;1 dåse hakkede tomater"></textarea>
+
+    <label for="fs">Fremgangsmåde <span class="help">– ét trin pr. linje</span></label>
+    <textarea id="fs" placeholder="Brun kødet i en gryde…&#10;Tilsæt løg og tomater…"></textarea>
+
+    <div class="two">
+      <div><label for="fz">Tid</label><input type="text" id="fz" placeholder="45 min"></div>
+      <div><label for="fp">Portioner</label><input type="text" id="fp" placeholder="4 pers."></div>
+    </div>
+
+    <label for="fn">Noter</label>
+    <textarea id="fn" style="min-height:80px" placeholder="Fx brug mindre salt næste gang"></textarea>
+
+    <label>Original opskrift <span class="help">– foto af bogen, kortet eller sedlen</span></label>
+    <div class="box"><div id="origbox" class="origgrid"></div>
+      <div class="imgrow">
+        <button type="button" class="btn" data-pick="orig" data-cam="1">📷 Fotografér</button>
+        <button type="button" class="btn" data-pick="orig">🖼️ Vælg fra telefon</button>
+      </div></div>
+
+    <button type="button" class="morebtn" id="morebtn" aria-controls="morebox"><span class="q">?</span>Flere felter <span class="help muted" style="font-weight:400">– tags, kilde, billede af retten</span></button>
+    <div class="morebox" id="morebox" hidden>
+      <label for="fg">Tags <span class="help">– adskilt med komma</span></label>
+      <input type="text" id="fg" placeholder="jul, børnevenlig, fryser godt">
+
+      <label for="fq">Kilde / link</label>
+      <input type="text" id="fq" placeholder="Bog, side eller https://…">
+
+      <label>Billede af retten</label>
+      <div class="box"><div id="dishbox"></div>
+        <div class="imgrow">
+          <button type="button" class="btn" data-pick="dish" data-cam="1">📷 Tag billede</button>
+          <button type="button" class="btn" data-pick="dish">🖼️ Vælg fra telefon</button>
+        </div></div>
+    </div>
+
+    <div class="savebar">
+      <button type="button" class="btn" id="cancel">Annuller</button>
+      <button type="submit" class="btn primary">Gem opskrift</button>
+    </div>
+  </form>`;
+  const fill = F => { $('#ft').value = F.t || ''; $('#fi').value = F.i || ''; $('#fs').value = F.s || ''; $('#fp').value = F.p || '';
+    $('#fz').value = F.z || ''; $('#fg').value = F.g || ''; $('#fq').value = F.q || ''; $('#fn').value = F.n || ''; };
+  fill({ t: src.title, i: src.ingredients, s: src.steps, p: src.servings, z: src.time, g: (src.tags || []).join(', '), q: src.source, n: src.notes });
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pick(b.dataset.pick, !!b.dataset.cam));
+  const ai = $('#aibtn');
+  if (ai) ai.onclick = () => {
+    const box = $('#scanbox'), open = box.hidden;
+    box.hidden = !open; ai.setAttribute('aria-expanded', String(open));
+  };
+  app.querySelectorAll('[data-scan]').forEach(b => b.onclick = () => {
+    if (b.dataset.scan === 'text') return openTextScan();
+    pickScan('form', b.dataset.scan === 'cam');
+  });
+  $('#morebtn').onclick = showMore;
+  $('#cancel').onclick = () => leaveEdit(r ? '#/r/' + r.id : '#/', true);
+  $('#f').onsubmit = e => { e.preventDefault(); save(); };
+  $('#f').addEventListener('input', markChanged);
+  drawCats(); drawEditImgs();
+  dirtyBase = edState();
+  const openMoreIfUsed = () => { if ($('#fg').value || $('#fq').value || ed.dish) showMore(); };
+
+  const d = pendingDraft;
+  if (d && d.route === editRoute) {
+    pendingDraft = null;
+    fill(d.f || {});
+    ed.cats = d.cats || [];
+    ed.dish = d.dish || null;
+    ed.originals = d.originals || [];
+    ed.removed = d.removed || [];
+    drawCats(); drawEditImgs();
+    if (d.lostImgs) toast('Nye billeder kom ikke med i kladden – tilføj dem igen');
+  } else if (!r) setTimeout(() => $('#ft')?.focus(), 50);
+  openMoreIfUsed();
+}
+
+function drawCats(){
+  const box = $('#catbox'); if (!box || !ed) return;
+  const names = categories.map(c => c.name);
+  const all = [...categories, ...ed.cats.filter(n => !names.includes(n)).map(n => ({ name: n, emoji: '' }))];
+  box.innerHTML = all.map(c => `<button type="button" class="chip ${ed.cats.includes(c.name) ? 'on' : ''}" data-cat="${esc(c.name)}">${c.emoji ? c.emoji + ' ' : ''}${esc(c.name)}</button>`).join('')
+    + `<button type="button" class="chip add" id="newcat">＋ Ny kategori</button>`;
+  box.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => {
+    const n = b.dataset.cat;
+    ed.cats = ed.cats.includes(n) ? ed.cats.filter(x => x !== n) : [...ed.cats, n];
+    drawCats(); markChanged();
+  });
+  $('#newcat').onclick = async () => {
+    const name = (prompt('Navn på ny kategori') || '').trim();
+    if (!name) return;
+    const exist = categories.find(c => norm(c.name) === norm(name));
+    if (!exist) await saveCats([...categories, { name, emoji: '🍴' }]);
+    const n = exist ? exist.name : name;
+    if (!ed.cats.includes(n)) ed.cats.push(n);
+    drawCats(); markChanged();
+  };
+}
+
+function drawEditImgs(){
+  const rid = ed.r?.id;
+  const box = $('#dishbox');
+  box.innerHTML = ed.dish ? `<div class="ph dishph"><img id="dishimg" alt=""><button type="button" class="rm-x" id="rmdish" aria-label="Fjern">✕</button></div>` : '';
+  if (ed.dish) {
+    const set = d => { const el = $('#dishimg'); if (el && d) el.src = d; };
+    ed.dish.data ? set(ed.dish.data) : loadImage(rid, ed.dish.id).then(set);
+    $('#rmdish').onclick = () => { if (ed.dish.existing) ed.removed.push(ed.dish.id); ed.dish = null; drawEditImgs(); markChanged(); };
+  }
+  const og = $('#origbox');
+  og.innerHTML = ed.originals.map((o, i) => `<div class="ph"><img data-oi="${i}" alt=""><button type="button" class="rm-x" data-rm="${i}" aria-label="Fjern">✕</button></div>`).join('');
+  ed.originals.forEach((o, i) => {
+    const set = d => { const el = og.querySelector(`img[data-oi="${i}"]`); if (el && d) el.src = d; };
+    o.data ? set(o.data) : loadImage(rid, o.id).then(set);
+  });
+  og.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => {
+    const o = ed.originals.splice(+b.dataset.rm, 1)[0];
+    if (o.existing) ed.removed.push(o.id);
+    drawEditImgs(); markChanged();
+  });
+}
+
+function pick(target, camera){
+  const i = $('#file');
+  i.value = '';
+  i.multiple = target === 'orig' && !camera;
+  camera ? i.setAttribute('capture', 'environment') : i.removeAttribute('capture');
+  pickTarget = target;
+  i.click();
+}
+$('#file').addEventListener('change', async () => {
+  const files = [...$('#file').files];
+  if (!files.length || !ed) return;
+  busy(true, 'Behandler billede…');
+  try {
+    for (const f of files) {
+      if (pickTarget === 'dish') {
+        const data = await compress(f, 1600);
+        if (ed.dish?.existing) ed.removed.push(ed.dish.id);
+        ed.dish = { data };
+      } else {
+        ed.originals.push({ data: await compress(f, 2200) });   // højere opløsning så teksten kan læses
+      }
+    }
+    drawEditImgs(); markChanged();
+  } catch (e) { toast(e.message); }
+  busy(false);
+});
+
+async function save(){
+  const title = $('#ft').value.trim();
+  if (!title) { toast('Giv opskriften en titel'); return $('#ft').focus(); }
+  busy(true);
+  try {
+    const r = ed.r;
+    const ref = r ? doc(recCol(), r.id) : doc(recCol());
+    const put = async (img, kind) => {
+      if (img.existing) return img.id;
+      const iref = doc(collection(ref, 'images'));
+      await w(setDoc(iref, { data: img.data, kind, createdAt: Date.now() }));
+      imgCache.set(iref.id, img.data);
+      return iref.id;
+    };
+    const dishId = ed.dish ? await put(ed.dish, 'dish') : null;
+    const originalIds = [];
+    for (const o of ed.originals) originalIds.push(await put(o, 'original'));
+
+    let thumb = null;
+    const ts = ed.dish || ed.originals[0];
+    if (ts) {
+      const d = ts.data || imgCache.get(ts.id) || await loadImage(ref.id, ts.id);
+      if (d) thumb = await compress(d, 420, .72, 80000);
+    }
+    const data = {
+      title,
+      categories: ed.cats,
+      ingredients: $('#fi').value.trim(),
+      steps: $('#fs').value.trim(),
+      servings: $('#fp').value.trim(),
+      time: $('#fz').value.trim(),
+      tags: $('#fg').value.split(',').map(t => t.trim().replace(/^#/, '')).filter(Boolean),
+      source: $('#fq').value.trim(),
+      notes: $('#fn').value.trim(),
+      dishId, originalIds, thumb,
+      fav: r?.fav || false,
+      createdAt: r?.createdAt || Date.now(),
+      updatedAt: Date.now()
+    };
+    await w(setDoc(ref, data));
+    for (const id of ed.removed) { w(deleteDoc(doc(ref, 'images', id))).catch(() => {}); imgCache.delete(id); }
+    clearDraft();
+    editRoute = null; editBuiltFor = null;
+    replaceRoute('#/r/' + ref.id);
+    toast(navigator.onLine ? 'Gemt ✓' : 'Gemt – synkroniseres når du er online');
+  } catch (e) {
+    toast('Kunne ikke gemme: ' + e.message);
+  }
+  busy(false);
+}
+
+/* ---------- start ---------- */
+const fb = initializeApp(firebaseConfig);
+if (RECAPTCHA_SITE_KEY) {
+  try {
+    const { initializeAppCheck, ReCaptchaV3Provider } = await import('https://www.gstatic.com/firebasejs/12.12.1/firebase-app-check.js');
+    initializeAppCheck(fb, { provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  } catch (e) { console.warn('App Check kunne ikke starte', e); }
+}
+auth = getAuth(fb);
+try {
+  db = initializeFirestore(fb, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+} catch (e) {
+  db = initializeFirestore(fb, {});
+}
+getRedirectResult(auth).catch(err => toast(authErr(err)));
+const onEditView = () => !!editRoute && editBuiltFor === route();
+onAuthStateChanged(auth, u => {
+  user = u; authReady = true; loaded = false; draftChecked = false; needName = false; userName = ''; syncAppName();
+  if (unsub) { unsub(); unsub = null; }
+  if (setUnsub) { setUnsub(); setUnsub = null; }
+  recipes = []; categories = [];
+  if (u) {
+    unsub = onSnapshot(recCol(), snap => {
+      recipes = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.title || '').localeCompare(b.title || '', 'da'));
+      loaded = true;
+      if (!onEditView()) render();
+      if (sheetRefresh) sheetRefresh();
+      checkDraft();
+    }, err => { loaded = true; toast('Databasefejl: ' + err.message); render(); });
+    setUnsub = onSnapshot(setRef(), snap => {
+      if (snap.exists()) {
+        categories = snap.data().categories || [];
+        userName = snap.data().name || '';
+        needName = !userName;
+      } else if (!snap.metadata.fromCache) {
+        categories = DEFAULT_CATS; needName = true;
+        setDoc(setRef(), { categories: DEFAULT_CATS }).catch(() => {});
+      }
+      syncAppName();
+      if (onEditView()) drawCats();
+      else render();
+      if (sheetRefresh) sheetRefresh();
+    }, () => {});
+  }
+  render();
+});
+lastRoute = route();
+if (history.state && history.state.d) navDepth = history.state.d; else history.replaceState({ d: 1 }, '');
+render();
+</script>
+</body>
+</html>
