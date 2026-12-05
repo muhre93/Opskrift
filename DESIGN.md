@@ -29,9 +29,9 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 | Kort | #F5F9F6 | #17221B |
 | Tekst | #1F2E26 | #E8F2EC |
 | Dæmpet tekst | #56695F | #A3B8AC |
-| Linjer | #D3E2D9 | #26352C |
+| Linjer | #C4D7CB | #26352C |
 | Accent (knapper, aktiv, trin-numre, AI-ikon) | #2F7454 (hover #265F45) | #8FD3AE |
-| Accent blød (valgt række, favorit-flise) | #CFE5D8 | #1E3A2B |
+| Accent blød (valgt række, favorit-flise) | #B9DBC7 | #1E3A2B |
 | Chips / felter | #DEEAE2 | #1C2A22 |
 | Smørgul (plus-mærke, "hold skærm tændt") | #FFD76A | #E9C25A |
 | Fejl | #B42318 | #FF8F8F |
@@ -39,8 +39,8 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #2F7454, background_color #E8F0EB.
 
 Pastel pr. kategori (baggrund / tekst). Kategori nr. *i* får `pal-((i+1) % 8)`:
-`p0` rosa #FBDDE8/#6E1F3D · `p1` smørgul #FFF1C9/#5A4506 · `p2` lyseblå #DCE8F6/#1D3A63 · `p3` rosa #FDE7EC/#6B2236 ·
-`p4` lavendel #ECE8F8/#3A2C6B · `p5` fersken #FFE9D6/#5E3210 · `p6` aqua #DFF1F1/#1C4A4A · `p7` salvie #E9F0DC/#33421A
+`p0` rosa #F7CCDB/#6E1F3D · `p1` smørgul #FBE3A0/#5A4506 · `p2` lyseblå #C7DAF2/#1D3A63 · `p3` rosa #F6CBD6/#6B2236 ·
+`p4` lavendel #DAD1F3/#3A2C6B · `p5` fersken #FAD2AF/#5E3210 · `p6` aqua #C3E4E4/#1C4A4A · `p7` salvie #D8E6BE/#33421A
 
 ## Skrift
 - Overskrifter: **Instrument Serif** (400): appnavn, opskriftstitel, sektionstitler, trin-numre "01, 02 …"
@@ -56,6 +56,7 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Under titlen: én stille linje med kategori · tid · portioner. Derefter billede, ingredienser (kan krydses af), fremgangsmåde, noter og originalfotos. Tags og kilde står som en lille grå sektion nederst.
 
 ## Regler
+- Fliser, kort og rækker skal stå tydeligt mod den grønne baggrund: kraftige pasteller, tynd kant og let skygge. Ingen blege pasteller, der flyder ud i baggrunden.
 - Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
 - Accentgrøn kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
 - Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
