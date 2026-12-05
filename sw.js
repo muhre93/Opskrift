@@ -1,6 +1,6 @@
 // Service worker for "Opskrifter" – gør appen installerbar og lader den åbne uden net.
 // Hæv versionsnummeret, hvis du vil tvinge telefonerne til at hente alt på ny.
-const CACHE = 'opskrift-v1';
+const CACHE = 'opskrift-v2';
 const SHELL = [
   './',
   './index.html',

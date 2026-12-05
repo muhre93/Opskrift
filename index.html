@@ -5,13 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Opskrifter</title>
 <meta name="description" content="Dine egne opskrifter – altid med i lommen">
-<meta name="theme-color" content="#F4F8FD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FDF4F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1A1116" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Opskrifter">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
+<script>
+  // Fanges så tidligt som muligt, så knappen "Tilføj" kan installere appen med det samme
+  window.__bip = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); window.__bip = e; });
+</script>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,24 +24,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Himmel – se DESIGN.md */
-  --bg:#F4F8FD; --card:#FFFFFF; --ink:#172433; --muted:#5D6E85; --line:#DCE6F3;
-  --accent:#2F6BC6; --accent-hover:#2559A8; --accent-soft:#D6E5F8; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
-  --chip:#E9F0F9; --danger:#C2364F; --ph1:#E6EEF8; --ph2:#D6E5F8; --hdr:64px;
-  --shadow:0 1px 2px rgba(23,36,51,.05),0 6px 18px rgba(23,36,51,.06);
+  /* Rosa – se DESIGN.md */
+  --bg:#FDF4F7; --card:#FFFFFF; --ink:#2E1A24; --muted:#7A5B69; --line:#F2DCE5;
+  --accent:#C2416D; --accent-hover:#A8345B; --accent-soft:#FBDDE8; --gold:#FFD76A; --gold-ink:#3D2E05; --accent-ink:#ffffff;
+  --chip:#FBEAF0; --danger:#B42318; --ph1:#FBE8EF; --ph2:#F8D6E2; --hdr:64px;
+  --shadow:0 1px 2px rgba(46,26,36,.05),0 6px 18px rgba(194,65,109,.08);
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
   --sans:"Geist",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   /* pastel pr. kategori (baggrund / tekst) */
-  --p0:#D6E5F8; --p0t:#1D3A63; --p1:#FFF1C9; --p1t:#5A4506; --p2:#E3F3EA; --p2t:#1E4B33; --p3:#FDE7EC; --p3t:#6B2236;
+  --p0:#FBDDE8; --p0t:#6E1F3D; --p1:#FFF1C9; --p1t:#5A4506; --p2:#E3F3EA; --p2t:#1E4B33; --p3:#FDE7EC; --p3t:#6B2236;
   --p4:#ECE8F8; --p4t:#3A2C6B; --p5:#FFE9D6; --p5t:#5E3210; --p6:#DFF1F1; --p6t:#1C4A4A; --p7:#E9F0DC; --p7t:#33421A;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0E141C; --card:#16202B; --ink:#E8EEF6; --muted:#93A3B8; --line:#243243;
-    --accent:#7FA8EE; --accent-hover:#9DBDF3; --accent-soft:#1F3352; --gold:#E9C25A; --gold-ink:#2E2304; --accent-ink:#0E141C;
-    --chip:#1B2735; --danger:#FF8FA3; --ph1:#1B2735; --ph2:#22344B;
+    --bg:#1A1116; --card:#24171E; --ink:#F7EAF0; --muted:#C2A3B1; --line:#3A2530;
+    --accent:#F39AB9; --accent-hover:#F7B6CC; --accent-soft:#4A2335; --gold:#E9C25A; --gold-ink:#2E2304; --accent-ink:#1A1116;
+    --chip:#2E1D26; --danger:#FF8F8F; --ph1:#2E1D26; --ph2:#3B2431;
     --shadow:0 1px 2px rgba(0,0,0,.35);
-    --p0:#1C2B40; --p0t:#BFD6F5; --p1:#3A3215; --p1t:#F5E2A3; --p2:#183326; --p2t:#BFE6CF; --p3:#3B1E27; --p3t:#F5C4D0;
+    --p0:#3B1E2B; --p0t:#F5C4D6; --p1:#3A3215; --p1t:#F5E2A3; --p2:#183326; --p2t:#BFE6CF; --p3:#3B1E27; --p3t:#F5C4D0;
     --p4:#29243F; --p4t:#D6CCF5; --p5:#3D2A1A; --p5t:#F7CFAE; --p6:#173535; --p6t:#BCE6E6; --p7:#283219; --p7t:#D3E3B5;
   }
 }
@@ -100,7 +105,8 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 .aibtn svg{width:22px;height:22px}
 .aibtn[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .morebtn{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:none;border:0;padding:8px 0;color:var(--accent);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
-.morebtn .q{width:24px;height:24px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:13px;font-weight:700}
+.morebtn .chev{width:18px;height:18px;transition:transform .2s}
+.morebtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
 .morebox{border-top:1px dashed var(--line);margin-top:10px;padding-top:2px;animation:fadein .18s ease-out}
 .scant{margin-bottom:10px;line-height:1.35}
 .scant b{display:block;font-size:16px;margin-bottom:2px}
@@ -133,7 +139,7 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 /* lille rund knap med kokkehue – tilføj opskrift */
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;
   border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;
-  box-shadow:0 8px 22px rgba(47,107,198,.35);cursor:pointer;z-index:20;transition:transform .15s}
+  box-shadow:0 8px 22px rgba(194,65,109,.35);cursor:pointer;z-index:20;transition:transform .15s}
 #fab:hover{background:var(--accent-hover)}
 #fab:active{transform:scale(.94)}
 #fab svg{width:27px;height:27px}
@@ -329,13 +335,13 @@ section>h3 small{font-family:var(--sans);font-size:13px;font-weight:600;color:va
 
 /* bundpanel */
 #sheet{position:fixed;inset:0;z-index:40}
-#sheet .bg{position:absolute;inset:0;background:rgba(14,20,28,.45)}
+#sheet .bg{position:absolute;inset:0;background:rgba(40,16,28,.45)}
 #sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);
   border-radius:24px 24px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;
   animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
-.pop{position:absolute;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(23,36,51,.18);padding:6px;min-width:250px;animation:fadein .12s ease-out}
+.pop{position:absolute;z-index:45;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px rgba(46,26,36,.18);padding:6px;min-width:250px;animation:fadein .12s ease-out}
 .pop button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:600;font-size:15px}
 .pop button:hover{background:var(--chip)}
 .pop button.sel{color:var(--accent)}
@@ -471,7 +477,7 @@ let pickTarget = null;
 let lastRoute = null;
 let wakeLock = null, wantWake = false;
 let sheetRefresh = null;
-let deferredPrompt = null;
+let deferredPrompt = window.__bip || null;
 const imgCache = new Map();
 const checked = new Map();
 let userName = '';
@@ -799,7 +805,31 @@ window.addEventListener('hashchange', () => {
 
 /* ---------- login ---------- */
 const G_SVG = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+/* Åbnet fra hjemmeskærmen på Android: login-vinduet kan ikke finde tilbage til appen
+   (man får en hvid side). Derfor logger man ind i Chrome – appen og Chrome deler login,
+   så appen er logget ind, når man vender tilbage til den. */
+const needsBrowserLogin = () => isStandalone() && !isIOS;
+const fromAppLogin = /[?&]login=app\b/.test(location.search);
+function browserLoginUrl(){ return location.origin + location.pathname + '?login=app'; }
+function openBrowserLogin(){
+  const u = new URL(browserLoginUrl());
+  const intent = `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(u.href)};end`;
+  openSheet(`<h3 class="sh">Log ind via Chrome</h3>
+    <p>Første gang skal du logge ind i Chrome. Bagefter er appen på hjemmeskærmen også logget ind.</p>
+    <ol class="howto">
+      <li>Tryk <b>Åbn Chrome</b> herunder</li>
+      <li>Tryk <b>Log ind med Google</b> og vælg din konto</li>
+      <li>Gå tilbage til appen – så er du logget ind 🎉</li>
+    </ol>
+    <a class="btn primary" style="display:block;text-align:center;text-decoration:none" href="${esc(intent)}" id="obl">Åbn Chrome</a>
+    <p class="muted" style="font-size:14px;margin-top:14px">Virker knappen ikke, så åbn <b>${esc(u.host + u.pathname)}</b> i Chrome selv.</p>`);
+}
+// Kommer man tilbage til appen efter at have logget ind i Chrome, så hent login med det samme
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && authReady && !user && needsBrowserLogin()) location.reload();
+});
 async function googleLogin(){
+  if (needsBrowserLogin()) { openBrowserLogin(); return false; }
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   try { await signInWithPopup(auth, provider); return true; }
@@ -1420,7 +1450,7 @@ function applyScan(x, imgs, total){
   for (const d of imgs) ed.originals.push({ data: d });
   drawCats(); drawEditImgs(); markChanged();
   $('#ft').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  if ($('#fg').value || $('#fq').value) showMore();
+  if ($('#fg').value || $('#fq').value) showMore(true);
   toast(total > 1 ? `Fandt ${total} opskrifter – den første er udfyldt` : 'Udfyldt ✓ Tjek den igennem og tryk Gem');
 }
 function openTextScan(){
@@ -1442,10 +1472,13 @@ function openTextScan(){
 }
 /* ---------- tilføj / rediger ---------- */
 const AI_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.94 14.06 8.5 19l-1.44-4.94L2 12.5l5.06-1.44L8.5 6l1.44 5.06L15 12.5z"/><path d="M18 3v4M16 5h4M19 15v4M17 17h4"/></svg>';
-function showMore(){
+function showMore(open = true){
   const box = $('#morebox'), b = $('#morebtn');
-  if (!box || !box.hidden) return;
-  box.hidden = false; if (b) b.hidden = true;
+  if (!box) return;
+  box.hidden = !open;
+  b.setAttribute('aria-expanded', String(open));
+  b.querySelector('.mlbl').textContent = open ? 'Færre felter' : 'Flere felter';
+  b.querySelector('.help').hidden = open;
 }
 function renderEdit(r){
   editBuiltFor = editRoute = route();
@@ -1498,7 +1531,7 @@ function renderEdit(r){
         <button type="button" class="btn" data-pick="orig">🖼️ Vælg fra telefon</button>
       </div></div>
 
-    <button type="button" class="morebtn" id="morebtn" aria-controls="morebox"><span class="q">?</span>Flere felter <span class="help muted" style="font-weight:400">– tags, kilde, billede af retten</span></button>
+    <button type="button" class="morebtn" id="morebtn" aria-controls="morebox" aria-expanded="false"><span class="mlbl">Flere felter</span> <span class="help muted" style="font-weight:400">– tags, kilde, billede af retten</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="morebox" id="morebox" hidden>
       <label for="fg">Tags <span class="help">– adskilt med komma</span></label>
       <input type="text" id="fg" placeholder="jul, børnevenlig, fryser godt">
@@ -1532,7 +1565,7 @@ function renderEdit(r){
     if (b.dataset.scan === 'text') return openTextScan();
     pickScan('form', b.dataset.scan === 'cam');
   });
-  $('#morebtn').onclick = showMore;
+  $('#morebtn').onclick = () => showMore($('#morebox').hidden);
   $('#cancel').onclick = () => leaveEdit(r ? '#/r/' + r.id : '#/', true);
   $('#f').onsubmit = e => { e.preventDefault(); save(); };
   $('#f').addEventListener('input', markChanged);
@@ -1694,6 +1727,13 @@ getRedirectResult(auth).catch(err => toast(authErr(err)));
 const onEditView = () => !!editRoute && editBuiltFor === route();
 onAuthStateChanged(auth, u => {
   user = u; authReady = true; loaded = false; draftChecked = false; needName = false; userName = ''; syncAppName();
+  if (u && fromAppLogin && !isStandalone() && !lsGet('appLoginShown')) {
+    lsSet('appLoginShown', '1');
+    setTimeout(() => openSheet(`<h3 class="sh">Du er logget ind ✓</h3>
+      <p>Gå tilbage til appen på hjemmeskærmen – den er nu også logget ind. Du kan lukke denne fane.</p>
+      <button class="btn primary" style="width:100%" data-close>OK</button>`), 400);
+  }
+  if (!u) lsSet('appLoginShown', null);
   if (unsub) { unsub(); unsub = null; }
   if (setUnsub) { setUnsub(); setUnsub = null; }
   recipes = []; categories = [];
