@@ -25,21 +25,21 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 ## Farver
 | Rolle | Lys | Mørk (bruges ikke – gemt til senere) |
 |---|---|---|
-| Baggrund | #F7FBF8 | #0F1712 |
-| Kort | #FFFFFF | #17221B |
+| Baggrund | #E8F0EB | #0F1712 |
+| Kort | #F5F9F6 | #17221B |
 | Tekst | #1F2E26 | #E8F2EC |
-| Dæmpet tekst | #61756A | #A3B8AC |
-| Linjer | #E1EEE6 | #26352C |
-| Accent (knapper, aktiv, trin-numre, AI-ikon) | #357F5D (hover #2B6A4D) | #8FD3AE |
-| Accent blød (valgt række, favorit-flise) | #DDF0E5 | #1E3A2B |
-| Chips / felter | #EEF6F1 | #1C2A22 |
+| Dæmpet tekst | #56695F | #A3B8AC |
+| Linjer | #D3E2D9 | #26352C |
+| Accent (knapper, aktiv, trin-numre, AI-ikon) | #2F7454 (hover #265F45) | #8FD3AE |
+| Accent blød (valgt række, favorit-flise) | #CFE5D8 | #1E3A2B |
+| Chips / felter | #DEEAE2 | #1C2A22 |
 | Smørgul (plus-mærke, "hold skærm tændt") | #FFD76A | #E9C25A |
 | Fejl | #B42318 | #FF8F8F |
 
-App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #357F5D, background_color #F7FBF8.
+App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #2F7454, background_color #E8F0EB.
 
 Pastel pr. kategori (baggrund / tekst). Kategori nr. *i* får `pal-((i+1) % 8)`:
-`p0` rosa #FBDDE8/#6E1F3D · `p1` smørgul #FFF1C9/#5A4506 · `p2` mint #E3F3EA/#1E4B33 · `p3` rosa #FDE7EC/#6B2236 ·
+`p0` rosa #FBDDE8/#6E1F3D · `p1` smørgul #FFF1C9/#5A4506 · `p2` lyseblå #DCE8F6/#1D3A63 · `p3` rosa #FDE7EC/#6B2236 ·
 `p4` lavendel #ECE8F8/#3A2C6B · `p5` fersken #FFE9D6/#5E3210 · `p6` aqua #DFF1F1/#1C4A4A · `p7` salvie #E9F0DC/#33421A
 
 ## Skrift
@@ -56,9 +56,9 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 - Under titlen: én stille linje med kategori · tid · portioner. Derefter billede, ingredienser (kan krydses af), fremgangsmåde, noter og originalfotos. Tags og kilde står som en lille grå sektion nederst.
 
 ## Regler
-- Lyst og luftigt: baggrunden er næsten hvid med et strejf af grøn. Accenten må ikke blive lysere end #357F5D, ellers bliver hvid tekst på knapperne svær at læse.
+- Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
 - Accentgrøn kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
-- Lyst og luftigt: baggrunden er næsten hvid med et strejf af grøn. Accenten må ikke blive lysere end #357F5D, ellers bliver hvid tekst på knapperne svær at læse.
+- Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
 - Lister bruger mikrokort (billede · titel · tid og kategori · ♥), ikke tabeller.
 - Brødtekst mindst 4.5:1 i kontrast, og touch-flader mindst 44 px.
 - Skal virke på telefon (~375 px), tablet og computer.
