@@ -1,7 +1,7 @@
 # Design – Opskrifter (enkel udgave)
 
 Bygger på "Mike’s opskrifter" (repo `muhre93/Mine-Opskrifter`), men er enklere.
-Tema: **Salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en salviegrøn accent og bløde pastelfliser. (Har tidligere været blå og rosa – grøn er valgt.) Appen følger telefonens lyse eller mørke tilstand.
+Tema: **Salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en salviegrøn accent og bløde pastelfliser. (Har tidligere været blå og rosa – grøn er valgt.) Appen er altid lys – den følger ikke telefonens mørke tilstand, så den ser ens ud på computer, tablet og telefon.
 
 ## Navn
 - Første gang man logger ind, spørger appen om ens fornavn. Det gemmes i `users/{uid}/settings/main.name`.
@@ -23,7 +23,7 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 - "Består af andre opskrifter", deling via link, eksport/import, PDF og "Scan mange" findes ikke i denne udgave. Nye felter skal bag "Flere felter", ikke i hovedformularen.
 
 ## Farver
-| Rolle | Lys | Mørk |
+| Rolle | Lys | Mørk (bruges ikke – gemt til senere) |
 |---|---|---|
 | Baggrund | #F7FBF8 | #0F1712 |
 | Kort | #FFFFFF | #17221B |
