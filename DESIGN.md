@@ -1,7 +1,7 @@
 # Design – Opskrifter (enkel udgave)
 
 Bygger på "Mike’s opskrifter" (repo `muhre93/Mine-Opskrifter`), men er enklere.
-Tema: **Salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en salviegrøn accent og bløde pastelfliser. (Har tidligere været blå og rosa – grøn er valgt.) Appen er altid lys – den følger ikke telefonens mørke tilstand, så den ser ens ud på computer, tablet og telefon.
+Tema: **Dæmpet salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en salviegrøn accent og bløde pastelfliser. (Har tidligere været blå og rosa – grøn er valgt.) Appen er altid lys – den følger ikke telefonens mørke tilstand, så den ser ens ud på computer, tablet og telefon.
 
 ## Navn
 - Første gang man logger ind, spørger appen om ens fornavn. Det gemmes i `users/{uid}/settings/main.name`.
@@ -25,18 +25,18 @@ Synligt fra start, i denne rækkefølge: Titel, Kategori, Ingredienser, Fremgang
 ## Farver
 | Rolle | Lys | Mørk (bruges ikke – gemt til senere) |
 |---|---|---|
-| Baggrund | #E8F0EB | #0F1712 |
-| Kort | #F5F9F6 | #17221B |
-| Tekst | #1F2E26 | #E8F2EC |
-| Dæmpet tekst | #56695F | #A3B8AC |
-| Linjer | #C4D7CB | #26352C |
-| Accent (knapper, aktiv, trin-numre, AI-ikon) | #2F7454 (hover #265F45) | #8FD3AE |
-| Accent blød (valgt række, favorit-flise) | #B9DBC7 | #1E3A2B |
-| Chips / felter | #DEEAE2 | #1C2A22 |
+| Baggrund | #D3E0D8 | #0F1712 |
+| Kort | #E3ECE6 | #17221B |
+| Tekst | #1C2A22 | #E8F2EC |
+| Dæmpet tekst | #4D6156 | #A3B8AC |
+| Linjer | #BCCFC3 | #26352C |
+| Accent (knapper, aktiv, trin-numre, AI-ikon) | #2A6B4D (hover #22583F) | #8FD3AE |
+| Accent blød (valgt række, favorit-flise) | #B4D3C1 | #1E3A2B |
+| Chips / felter | #CBDBD1 | #1C2A22 |
 | Smørgul (plus-mærke, "hold skærm tændt") | #FFD76A | #E9C25A |
 | Fejl | #B42318 | #FF8F8F |
 
-App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #2F7454, background_color #E8F0EB.
+App-ikon: den hvide skål med gul kant på salviegrøn baggrund (ca. #67B08C). Manifest: theme_color #2A6B4D, background_color #D3E0D8.
 
 Pastel pr. kategori (baggrund / tekst). Kategori nr. *i* får `pal-((i+1) % 8)`:
 `p0` rosa #F7CCDB/#6E1F3D · `p1` smørgul #FBE3A0/#5A4506 · `p2` lyseblå #C7DAF2/#1D3A63 · `p3` rosa #F6CBD6/#6B2236 ·
@@ -58,9 +58,9 @@ Ikoner: emoji til kategorier, enkle linje-SVG'er i topbjælken, kokkehue-knappen
 ## Regler
 - Opskrifter uden billede (i "Senest åbnet" og listerne) får deres første kategoris pastelfarve, aldrig grøn baggrundsfarve.
 - Fliser, kort og rækker skal stå tydeligt mod den grønne baggrund: kraftige pasteller, tynd kant og let skygge. Ingen blege pasteller, der flyder ud i baggrunden.
-- Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
+- Lyst men dæmpet: baggrunden er en bleg salvie (#D3E0D8) og kortene råhvide (#E3ECE6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2A6B4D. Intet i appen er rent hvidt (valgt tema: "Dæmpet salvie").
 - Accentgrøn kun på det vigtigste: primærknap, aktiv/valgt, trin-numre, links og AI-ikonet.
-- Lyst men dæmpet: baggrunden er en bleg salvie (#E8F0EB) og kortene råhvide (#F5F9F6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2F7454.
+- Lyst men dæmpet: baggrunden er en bleg salvie (#D3E0D8) og kortene råhvide (#E3ECE6), ikke rent hvide – rent hvidt blænder på telefonen. Accenten må ikke blive lysere end #2A6B4D. Intet i appen er rent hvidt (valgt tema: "Dæmpet salvie").
 - Lister bruger mikrokort (billede · titel · tid og kategori · ♥), ikke tabeller.
 - Brødtekst mindst 4.5:1 i kontrast, og touch-flader mindst 44 px.
 - Skal virke på telefon (~375 px), tablet og computer.
