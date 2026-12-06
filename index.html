@@ -199,6 +199,12 @@ main{max-width:calc(var(--maxw) + 32px);margin:0 auto;padding:8px max(16px,env(s
 .shell{display:grid;gap:24px;align-items:start}
 .shell.two{grid-template-columns:210px minmax(0,1fr)}
 .shell.three{grid-template-columns:220px 340px minmax(0,1fr)}
+/* Tablet / mindre skærm: når en opskrift er åben, skjules kategorierne, så opskriften får pladsen.
+   Kategorierne kommer igen, når man går tilbage (‹) til listen. */
+@media (max-width:1499px){
+  body.v-detail .shell.three{grid-template-columns:300px minmax(0,1fr);gap:28px}
+  body.v-detail .shell.three>.side{display:none}
+}
 .side,.shell.three .lp{position:sticky;top:calc(var(--hdr) + 8px);max-height:calc(100vh - var(--hdr) - 16px);overflow:auto;scrollbar-width:thin}
 .side{display:flex;flex-direction:column;gap:2px;padding-bottom:12px}
 .snav{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500;background:none;border:0;font:inherit;cursor:pointer;text-align:left}

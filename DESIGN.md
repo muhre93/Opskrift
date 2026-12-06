@@ -12,6 +12,8 @@ Tema: **Dæmpet salvie** (Himmel let i grønt). Lyst, luftigt og mildt, med en s
 - Forsiden (`#/`) har søgefelt øverst, "Senest åbnet" som vandret billedrække og fliser (Favoritter stor, én flise pr. kategori, Alle opskrifter og Rediger kategorier).
 - Gennemse (`#/c/<kategori>`) og opskrift (`#/r/<id>`):
   - **≥ 1024 px:** tre paneler: kategorier | liste | opskrift.
+  - **1024–1499 px (tablet):** når en opskrift er åben, skjules kategorierne, så der kun står liste | opskrift. Kategorierne vises igen ved ‹ tilbage til listen.
+  - **≥ 1500 px:** alle tre paneler også med en opskrift åben.
   - **760–1023 px:** kategorier | liste. Opskriften åbner i fuld bredde.
   - **< 760 px:** ét panel ad gangen, med kategorier som vandrette chips over listen.
 - Tilføj opskrift: lille rund knap med **kokkehue** nederst til højre, med et gult "+"-mærke.
